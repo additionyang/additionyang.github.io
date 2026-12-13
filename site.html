@@ -509,9 +509,9 @@ const renderWork=w=>{
   const durL={'final':'片長','ingredient-reader':'尺寸','recurring-issue':'片長','inside-outside':'片長','spy-garbage':'尺寸','obsubject-plant':'尺寸'}[w.id]||'尺寸／片長';
   const eDurL=durL==='片長'?'Duration':'Dimensions';
   const lk=w.lk||[];
-  const exA=t=>w.exu?`<a href="${w.exu}" target="_blank" rel="noopener">${esc(t)} ↗</a>`:esc(t);
-  const rows=[[w.medT?'媒介':'媒材',esc(w.med)],['類型',w.ty&&esc(w.ty)],[durL,esc(w.dur)],['展出',w.ex&&exA(w.ex)],['作品連結',lk.map(l=>`<a href="${l[2]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('　')]].filter(r=>r[1]);
-  const erows=[[w.medT?'Medium':'Materials',w.eMed&&esc(w.eMed)],['Genre',w.eTy&&esc(w.eTy)],[eDurL,(w.eDur||w.dur)&&esc(w.eDur||w.dur)],['Exhibited',w.eEx&&exA(w.eEx)],['Watch',lk.map(l=>`<a href="${l[2]}" target="_blank" rel="noopener">${esc(l[1])} ↗</a>`).join('　')]].filter(r=>r[1]);
+  const exA=t=>w.exu?`<a href="${w.exu}" target="_blank" rel="noopener">${esc(t)} ↗︎</a>`:esc(t);
+  const rows=[[w.medT?'媒介':'媒材',esc(w.med)],['類型',w.ty&&esc(w.ty)],[durL,esc(w.dur)],['展出',w.ex&&exA(w.ex)],['作品連結',lk.map(l=>`<a href="${l[2]}" target="_blank" rel="noopener">${esc(l[0])} ↗︎</a>`).join('　')]].filter(r=>r[1]);
+  const erows=[[w.medT?'Medium':'Materials',w.eMed&&esc(w.eMed)],['Genre',w.eTy&&esc(w.eTy)],[eDurL,(w.eDur||w.dur)&&esc(w.eDur||w.dur)],['Exhibited',w.eEx&&exA(w.eEx)],['Watch',lk.map(l=>`<a href="${l[2]}" target="_blank" rel="noopener">${esc(l[1])} ↗︎</a>`).join('　')]].filter(r=>r[1]);
   let g='';
   if(w.vid&&!w.pb&&!w.sm&&!w.sv)g+=`<figure style="--c:1/-1"><video data-lz="${w.pv||w.vs||`m/${w.k}.mp4`}" muted loop playsinline autoplay></video></figure>${w.tb?`<div class="tbx${w.tbv?' tbv':''}"><div>${desc(w)}</div>${w.tbv?`<video data-lz="${w.tbv}" muted loop playsinline autoplay></video>`:''}</div>`:''}`;
   const gl=(w.pb||w.sm)?[]:(w.gx||w.dp||w.g3)?[]:w.gal||[...Array(w.g??w.n).keys()].map(i=>img(w.k,i));
