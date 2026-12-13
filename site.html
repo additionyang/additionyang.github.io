@@ -427,10 +427,10 @@ const initStack=el=>{
   const place=dt=>{if(el.clientWidth&&Math.abs(el.clientWidth*0.17-S)>1&&S!==190)size();cards.forEach((c,i)=>{let t=((i-phase)%N+N)%N;
     c._h+=(c._ht-c._h)*Math.min(1,(dt||0)*10);
     const slide=c._h*S*0.28;
-    const X0=el.dataset.cen?(el.clientWidth-((N-1)*S*0.36+0.78*S))/2-el.clientWidth*0.02:0;
+    const X0=el.dataset.cen?(el.clientWidth-((N-1)*S*0.36+0.9*S))/2-el.clientWidth*0.02:0;
     const x=X0+t*S*0.36,y=-t*S*0.11+slide;
     const o=t<V?1:0;
-    c.style.transform=`translate(${x}px,${y}px) skewY(${SK}deg) scaleX(.78)`;c.style.opacity=o;c.style.zIndex=Math.round((N-t)*10)})};
+    c.style.transform=`translate(${x}px,${y}px) skewY(${SK}deg) scaleX(.9)`;c.style.opacity=o;c.style.zIndex=Math.round((N-t)*10)})};
   const tick=now=>{const dt=Math.min(64,now-last)/1000;last=now;
     if(!document.body.contains(el))return;
     if(target!==null){let d=target-phase;d=((d%N)+N*1.5)%N-N/2;phase+=d*Math.min(1,dt*6);if(Math.abs(d)<0.002){phase=target;target=null}}
