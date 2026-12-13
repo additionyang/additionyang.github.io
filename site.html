@@ -419,7 +419,7 @@ const initStack=el=>{
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let phase=0,target=null,hover=false,drag=null,last=performance.now(),S=320;
   const V=N; // every cover visible; the stack stays still
-  const size=()=>{S=Math.min(el.clientWidth*0.17,190)||0;el.style.setProperty('--s',S+'px');el.style.height=Math.round(S*(1+0.32+0.11*V)+S*0.12)+'px'};
+  const size=()=>{S=Math.min(el.clientWidth*0.17,190)||0;el.style.setProperty('--s',S+'px');el.style.height=Math.round(S*(1.32+0.11*V)+S*0.02)+'px'};
   size();addEventListener('resize',size);
   // axonometric (no perspective): equal-size panels skewed into the same plane, stepped up and to the right
   const SK=22,TAN=Math.tan(SK*Math.PI/180);
