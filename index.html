@@ -27,6 +27,13 @@ a{color:inherit}
 ::selection{background:#d6d6d6;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #pj h1,#pj .txt p,#pj .etxt p{font-size:11px}
+.bkrow{display:flex;justify-content:space-between;margin-top:56px}.bkrow .back{margin-top:0}
+#vg{position:fixed;inset:0;z-index:999;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;padding:6vh 6vw}
+#vg[hidden]{display:none}
+#vg .vgg{display:grid;grid-template-columns:repeat(3,minmax(0,260px));gap:14px}
+#vg .vgg img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;cursor:zoom-in;box-shadow:0 0 0 .5px rgba(0,0,0,.08)}
+#vg .x{position:absolute;top:12px;right:14px;padding:14px;min-width:44px;min-height:44px;background:none;border:0;font:13px/1 Arial,sans-serif;color:var(--ink);cursor:pointer}
+@media(max-width:700px){#vg .vgg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -320,10 +327,11 @@ main>.view{flex:none}
 #lb .pv,#lb .nx{top:0;bottom:0;width:22vw;display:flex;align-items:center;padding:0 18px}
 #lb .pv{left:0;justify-content:flex-start}#lb .nx{right:0;justify-content:flex-end}
 </style>
+<div id="vg" hidden role="dialog" aria-label="變奏版"><div class="vgg"></div><button class="x" aria-label="關閉">close</button></div>
 <div id="lb" hidden role="dialog" aria-label="小誌頁面"><figure><img alt=""><figcaption><span class="c"></span><span class="n"></span></figcaption></figure><button class="pv" aria-label="上一頁">←</button><button class="nx" aria-label="下一頁">→</button><button class="x" aria-label="關閉">close</button></div>
 
 
-<script>window.__S=1;window.__W={"m/fv00.jpg": "m/fv00_w.jpg", "m/fv_f.jpg": "m/fv_f_w.jpg", "m/gf01.jpg": "m/gf01_w.jpg", "m/gf_m1.jpg": "m/gf_m1_w.jpg", "m/gf_m2.jpg": "m/gf_m2_w.jpg", "m/gf_m4.jpg": "m/gf_m4_w.jpg", "m/gf_q2.jpg": "m/gf_q2_w.jpg", "m/gh00.jpg": "m/gh00_w.jpg", "m/gh01.jpg": "m/gh01_w.jpg", "m/gh02.jpg": "m/gh02_w.jpg", "m/gh03.jpg": "m/gh03_w.jpg", "m/gh04.jpg": "m/gh04_w.jpg", "m/gh05.jpg": "m/gh05_w.jpg", "m/gh06.jpg": "m/gh06_w.jpg", "m/gh_c.jpg": "m/gh_c_w.jpg", "m/gh_h12.jpg": "m/gh_h12_w.jpg", "m/gh_s1.jpg": "m/gh_s1_w.jpg", "m/gh_s2.jpg": "m/gh_s2_w.jpg", "m/gh_s3.jpg": "m/gh_s3_w.jpg", "m/gh_s4.jpg": "m/gh_s4_w.jpg", "m/gh_s5.jpg": "m/gh_s5_w.jpg", "m/gh_s6.jpg": "m/gh_s6_w.jpg", "m/gh_s7.jpg": "m/gh_s7_w.jpg", "m/gh_s8.jpg": "m/gh_s8_w.jpg", "m/gh_seq_p.jpg": "m/gh_seq_p_w.jpg", "m/hmi_p1.jpg": "m/hmi_p1_w.jpg", "m/hmi_p2.jpg": "m/hmi_p2_w.jpg", "m/hmi_s01.jpg": "m/hmi_s01_w.jpg", "m/hmi_s02.jpg": "m/hmi_s02_w.jpg", "m/hmi_s03.jpg": "m/hmi_s03_w.jpg", "m/hmi_s04.jpg": "m/hmi_s04_w.jpg", "m/hmi_s05.jpg": "m/hmi_s05_w.jpg", "m/hmi_s06.jpg": "m/hmi_s06_w.jpg", "m/hmi_s07.jpg": "m/hmi_s07_w.jpg", "m/hmi_s08.jpg": "m/hmi_s08_w.jpg", "m/hmi_s09.jpg": "m/hmi_s09_w.jpg", "m/hmi_w01.jpg": "m/hmi_w01_w.jpg", "m/hmi_w02.jpg": "m/hmi_w02_w.jpg", "m/hmi_w03.jpg": "m/hmi_w03_w.jpg", "m/hmi_w04.jpg": "m/hmi_w04_w.jpg", "m/hmi_w05.jpg": "m/hmi_w05_w.jpg", "m/hmi_w06.jpg": "m/hmi_w06_w.jpg", "m/hmi_w07.jpg": "m/hmi_w07_w.jpg", "m/hmi_w08.jpg": "m/hmi_w08_w.jpg", "m/hmi_w09.jpg": "m/hmi_w09_w.jpg", "m/ir00.jpg": "m/ir00_w.jpg", "m/ir00_169.jpg": "m/ir00_169_w.jpg", "m/ir01.jpg": "m/ir01_w.jpg", "m/ir02.jpg": "m/ir02_w.jpg", "m/ir03.jpg": "m/ir03_w.jpg", "m/ir04.jpg": "m/ir04_w.jpg", "m/ir05.jpg": "m/ir05_w.jpg", "m/ir07.jpg": "m/ir07_w.jpg", "m/ir09.jpg": "m/ir09_w.jpg", "m/ir10.jpg": "m/ir10_w.jpg", "m/ir_h2.jpg": "m/ir_h2_w.jpg", "m/pl00.jpg": "m/pl00_w.jpg", "m/pl01.jpg": "m/pl01_w.jpg", "m/pl02.jpg": "m/pl02_w.jpg", "m/pl03.jpg": "m/pl03_w.jpg", "m/pl04.jpg": "m/pl04_w.jpg", "m/pl05.jpg": "m/pl05_w.jpg", "m/pl05c.jpg": "m/pl05c_w.jpg", "m/pl06.jpg": "m/pl06_w.jpg", "m/pl07.jpg": "m/pl07_w.jpg", "m/pl08.jpg": "m/pl08_w.jpg", "m/pl09.jpg": "m/pl09_w.jpg", "m/pl10.jpg": "m/pl10_w.jpg", "m/pl_c2.jpg": "m/pl_c2_w.jpg", "m/pl_h6.jpg": "m/pl_h6_w.jpg", "m/sg00.jpg": "m/sg00_w.jpg", "m/sg01.jpg": "m/sg01_w.jpg", "m/sg02.jpg": "m/sg02_w.jpg", "m/sg_c149.jpg": "m/sg_c149_w.jpg", "m/ts00.jpg": "m/ts00_w.jpg", "m/ts10.jpg": "m/ts10_w.jpg", "m/ts11.jpg": "m/ts11_w.jpg", "m/ts12.jpg": "m/ts12_w.jpg"};
+<script>window.__S=1;window.__W={"m/fv00.jpg": "m/fv00_w.jpg", "m/fv_f.jpg": "m/fv_f_w.jpg", "m/gf01.jpg": "m/gf01_w.jpg", "m/gf_m1.jpg": "m/gf_m1_w.jpg", "m/gf_m2.jpg": "m/gf_m2_w.jpg", "m/gf_m4.jpg": "m/gf_m4_w.jpg", "m/gf_q2.jpg": "m/gf_q2_w.jpg", "m/gh00.jpg": "m/gh00_w.jpg", "m/gh01.jpg": "m/gh01_w.jpg", "m/gh02.jpg": "m/gh02_w.jpg", "m/gh03.jpg": "m/gh03_w.jpg", "m/gh04.jpg": "m/gh04_w.jpg", "m/gh05.jpg": "m/gh05_w.jpg", "m/gh06.jpg": "m/gh06_w.jpg", "m/gh_c.jpg": "m/gh_c_w.jpg", "m/gh_h12.jpg": "m/gh_h12_w.jpg", "m/gh_s1.jpg": "m/gh_s1_w.jpg", "m/gh_s2.jpg": "m/gh_s2_w.jpg", "m/gh_s3.jpg": "m/gh_s3_w.jpg", "m/gh_s4.jpg": "m/gh_s4_w.jpg", "m/gh_s5.jpg": "m/gh_s5_w.jpg", "m/gh_s6.jpg": "m/gh_s6_w.jpg", "m/gh_s7.jpg": "m/gh_s7_w.jpg", "m/gh_s8.jpg": "m/gh_s8_w.jpg", "m/gh_seq_p.jpg": "m/gh_seq_p_w.jpg", "m/hmi_p1.jpg": "m/hmi_p1_w.jpg", "m/hmi_p2.jpg": "m/hmi_p2_w.jpg", "m/hmi_s01.jpg": "m/hmi_s01_w.jpg", "m/hmi_s02.jpg": "m/hmi_s02_w.jpg", "m/hmi_s03.jpg": "m/hmi_s03_w.jpg", "m/hmi_s04.jpg": "m/hmi_s04_w.jpg", "m/hmi_s05.jpg": "m/hmi_s05_w.jpg", "m/hmi_s06.jpg": "m/hmi_s06_w.jpg", "m/hmi_s07.jpg": "m/hmi_s07_w.jpg", "m/hmi_s08.jpg": "m/hmi_s08_w.jpg", "m/hmi_s09.jpg": "m/hmi_s09_w.jpg", "m/hmi_w01.jpg": "m/hmi_w01_w.jpg", "m/hmi_w02.jpg": "m/hmi_w02_w.jpg", "m/hmi_w03.jpg": "m/hmi_w03_w.jpg", "m/hmi_w04.jpg": "m/hmi_w04_w.jpg", "m/hmi_w05.jpg": "m/hmi_w05_w.jpg", "m/hmi_w06.jpg": "m/hmi_w06_w.jpg", "m/hmi_w07.jpg": "m/hmi_w07_w.jpg", "m/hmi_w08.jpg": "m/hmi_w08_w.jpg", "m/hmi_w09.jpg": "m/hmi_w09_w.jpg", "m/hmv1.jpg": "m/hmv1_w.jpg", "m/hmv2.jpg": "m/hmv2_w.jpg", "m/hmv3.jpg": "m/hmv3_w.jpg", "m/hmv4.jpg": "m/hmv4_w.jpg", "m/ir00.jpg": "m/ir00_w.jpg", "m/ir00_169.jpg": "m/ir00_169_w.jpg", "m/ir01.jpg": "m/ir01_w.jpg", "m/ir02.jpg": "m/ir02_w.jpg", "m/ir03.jpg": "m/ir03_w.jpg", "m/ir04.jpg": "m/ir04_w.jpg", "m/ir05.jpg": "m/ir05_w.jpg", "m/ir07.jpg": "m/ir07_w.jpg", "m/ir09.jpg": "m/ir09_w.jpg", "m/ir10.jpg": "m/ir10_w.jpg", "m/ir_h2.jpg": "m/ir_h2_w.jpg", "m/pl00.jpg": "m/pl00_w.jpg", "m/pl01.jpg": "m/pl01_w.jpg", "m/pl02.jpg": "m/pl02_w.jpg", "m/pl03.jpg": "m/pl03_w.jpg", "m/pl04.jpg": "m/pl04_w.jpg", "m/pl05.jpg": "m/pl05_w.jpg", "m/pl05c.jpg": "m/pl05c_w.jpg", "m/pl06.jpg": "m/pl06_w.jpg", "m/pl07.jpg": "m/pl07_w.jpg", "m/pl08.jpg": "m/pl08_w.jpg", "m/pl09.jpg": "m/pl09_w.jpg", "m/pl10.jpg": "m/pl10_w.jpg", "m/pl_c2.jpg": "m/pl_c2_w.jpg", "m/pl_h6.jpg": "m/pl_h6_w.jpg", "m/sg00.jpg": "m/sg00_w.jpg", "m/sg01.jpg": "m/sg01_w.jpg", "m/sg02.jpg": "m/sg02_w.jpg", "m/sg_c149.jpg": "m/sg_c149_w.jpg", "m/ts00.jpg": "m/ts00_w.jpg", "m/ts10.jpg": "m/ts10_w.jpg", "m/ts11.jpg": "m/ts11_w.jpg", "m/ts12.jpg": "m/ts12_w.jpg"};
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.lz)v.src=v.dataset.lz;if(v.autoplay)v.play().catch(()=>{})}else if(v.autoplay&&v.getAttribute('src'))v.pause()}),{rootMargin:'400px'});
 const scan=r=>{if(r.matches&&r.matches('video[data-lz]'))io.observe(r);if(r.querySelectorAll)r.querySelectorAll('video[data-lz]').forEach(v=>io.observe(v))};
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.documentElement,{childList:true,subtree:true})})();
@@ -344,7 +352,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const img=(k,i)=>{const u=`m/${k}${String(i).padStart(2,'0')}.jpg`;return window.__W&&window.__W[u]||u};
 
 const DS=[
- {id:'x-platform-hmi',zh:'電動物流車 車用人機介面',en:'X-platform vehicle HMI',y:2023,r:'1600/900',cv:'m/hmi_p2_w.jpg?v=08238058',hv:'m/hmi_p2_w.jpg?v=08238058',vs:'m/hmi_c.mp4?v=f56cf83b',sw:1,c:'1/7',yo:'0',
+ {id:'x-platform-hmi',vr:['m/hmv1_w.jpg?v=84217e6d','m/hmv2_w.jpg?v=05ec3bf4','m/hmv3_w.jpg?v=0fcc518e','m/hmv4_w.jpg?v=eb334044','m/hmv5.jpg?v=ba4611af','m/hmv6.jpg?v=3553f45a'],zh:'電動物流車 車用人機介面',en:'X-platform vehicle HMI',y:2023,r:'1600/900',cv:'m/hmi_p2_w.jpg?v=08238058',hv:'m/hmi_p2_w.jpg?v=08238058',vs:'m/hmi_c.mp4?v=f56cf83b',sw:1,c:'1/7',yo:'0',
   rows:[['專案類型','介面設計'],['客戶','庫得科技股份有限公司、創意庫設計事業股份有限公司'],['專利','中華民國智慧財產局 設計專利 D230486〈顯示螢幕之圖形化使用者介面〉，2024-03-21']],
   erows:[['Type','Interface design'],['Client','Cruise X and studio-x-gene'],['Patent','Taiwan design patent D230486, “Graphical user interface for a display screen,” Taiwan Intellectual Property Office, 2024-03-21']],
   gal:[['v','m/hmi_a2.mp4?v=cc09b391','1/7'],['v','m/hmi_b.mp4?v=701c490d','7/13'],['s',['m/hmi_s01_w.jpg?v=869e0fed','m/hmi_s02_w.jpg?v=59535b8e','m/hmi_s03_w.jpg?v=28386126','m/hmi_s04_w.jpg?v=d5e4962b','m/hmi_s05_w.jpg?v=2ae9d012','m/hmi_s06_w.jpg?v=0fe4233c','m/hmi_s07_w.jpg?v=513a616d','m/hmi_s08_w.jpg?v=c57c4f23','m/hmi_s09_w.jpg?v=b3f386b1'],'1/7'],['s',['m/hmi_w01_w.jpg?v=0f519d95','m/hmi_w02_w.jpg?v=59485747','m/hmi_w03_w.jpg?v=0d1c3249','m/hmi_w04_w.jpg?v=d06ca416','m/hmi_w05_w.jpg?v=82791fbf','m/hmi_w06_w.jpg?v=3de476dc','m/hmi_w07_w.jpg?v=4f4a3203','m/hmi_w08_w.jpg?v=9265138c','m/hmi_w09_w.jpg?v=b1c5b994'],'7/13'],['i','m/hmi_p1_w.jpg?v=b92eba14','1/7'],['i','m/hmi_p2_w.jpg?v=08238058','7/13'],['v','m/hmi_c.mp4?v=f56cf83b','1/-1']]}
@@ -381,7 +389,15 @@ const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbN=lb.quer
 let lbList=[],lbCap=[],lbI=0;
 const lbShow=()=>{lbImg.src=lbList[lbI];lbC.textContent=lbCap[lbI]||'';lbN.textContent=(lbI+1)+' / '+lbList.length};
 const openLb=(list,i,caps)=>{list=list.map(u=>u.replace(/_w\.jpg(\?v=\w+)?$/,'.jpg'));lbList=list;lbCap=caps||[];lbI=i;lbShow();lb.hidden=false;document.body.style.overflow='hidden'};
-const closeLb=()=>{lb.hidden=true;lb.classList.remove('wide');document.body.style.overflow=''};
+const closeLb=()=>{lb.hidden=true;lb.classList.remove('wide');document.body.style.overflow=vg.hidden?'':'hidden'};
+// thumbnail sheet (e.g. HMI variations), over the page like the lightbox; a thumbnail opens the lightbox on top
+const vg=document.getElementById('vg');
+const openVg=list=>{vg.querySelector('.vgg').innerHTML=list.map((u,i)=>`<img src="${u}" alt="變奏版 ${i+1}" data-i="${i}">`).join('');
+  vg.querySelectorAll('.vgg img').forEach(im=>im.addEventListener('click',e=>{e.stopPropagation();openLb(list,+im.dataset.i,[]);lb.classList.add('wide')}));
+  vg.hidden=false;document.body.style.overflow='hidden'};
+const closeVg=()=>{vg.hidden=true;document.body.style.overflow=''};
+vg.addEventListener('click',e=>{if(e.target===vg||e.target.classList.contains('x'))closeVg()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.hidden&&!vg.hidden)closeVg()});
 const step=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
 lb.querySelector('.pv').onclick=e=>{e.stopPropagation();step(-1)};
 lb.querySelector('.nx').onclick=e=>{e.stopPropagation();step(1)};
@@ -532,7 +548,8 @@ const renderDesign=w=>{
    <dl class="meta">${w.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
    <dl class="meta men" lang="en">${w.erows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
    <div class="gal">${g}</div>
-   <a class="back" href="#design">← design</a>`;
+   <div class="bkrow"><a class="back" href="#design">← design</a>${w.vr?'<a class="back vrl" href="#" role="button">變奏版</a>':''}</div>`;
+  if(w.vr)document.querySelector('#pj .vrl').addEventListener('click',e=>{e.preventDefault();openVg(w.vr)});
   document.querySelectorAll('#pj .ssg').forEach(gr=>{const ims=[...gr.querySelectorAll('img')];
    ims.forEach(im=>im.addEventListener('click',()=>{openLb(ims.map(x=>x.src),+im.dataset.i,[]);lb.classList.add('wide')}))});
 };
