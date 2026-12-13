@@ -454,7 +454,13 @@ const fitSide=()=>document.querySelectorAll('#pj .fitH').forEach(im=>{const t=im
   const C=im.parentElement.clientWidth;let lo=80,hi=C*.55;
   for(let k=0;k<14;k++){const w=(lo+hi)/2;im.style.width=w+'px';im.style.height=(w/r)+'px';if(t.offsetHeight*r>w)lo=w;else hi=w}
   const w=lo;im.style.width=w+'px';im.style.height=Math.min(t.offsetHeight,w/r*1.06)+'px'});
-addEventListener('resize',fitSide);
+// zine pages: size the spread so its page counter and caption end level with the text beside it
+const fitBook=()=>{const w=document.querySelector('#pj .bkw'),k=w&&w.querySelector('.bk');if(!k)return;
+  if(innerWidth<=1100){w.style.maxWidth='';return}
+  const t=w.previousElementSibling;w.style.maxWidth='490px';
+  const lp=[...t.querySelectorAll('p')].pop(),H=lp.getBoundingClientRect().bottom-w.getBoundingClientRect().top,ex=w.offsetHeight-k.offsetHeight,r=k.offsetHeight/k.offsetWidth,want=(H-ex)/r;
+  w.style.maxWidth=Math.max(240,Math.min(490,want))+'px'};
+addEventListener('resize',fitSide);addEventListener('resize',fitBook);
 const renderWork=w=>{
   const durL={'final':'片長','ingredient-reader':'尺寸','recurring-issue':'片長','inside-outside':'片長','spy-garbage':'尺寸','obsubject-plant':'尺寸'}[w.id]||'尺寸／片長';
   const eDurL=durL==='片長'?'Duration':'Dimensions';
@@ -484,7 +490,7 @@ const renderWork=w=>{
    <a class="back" href="#project">← project</a>`;
   if(w.stack)initStack(document.getElementById('stk'));
   if(w.book)initBook(document.getElementById('book'),w.zp,6);
-  setTimeout(fitSide,0);setTimeout(fitSide,300);
+  setTimeout(fitSide,0);setTimeout(fitSide,300);setTimeout(fitBook,0);setTimeout(fitBook,300);
   document.querySelectorAll('#pj .zp,#pj .mrow,#pj .tw,#pj .smc,#pj .sfc').forEach(f=>{const ims=[...f.querySelectorAll('img')],cap=(f.querySelector('figcaption')||{}).textContent||'';ims.forEach((im,i)=>im.addEventListener('click',()=>{openLb(ims.map(x=>x.src),i,ims.map(()=>cap));lb.classList.toggle('wide',!f.classList.contains('zp'))}))});
   document.querySelectorAll('#pj .pair').forEach(f=>{const ims=[...f.querySelectorAll('img')];ims.forEach((im,i)=>im.addEventListener('click',()=>{openLb(ims.map(x=>x.src),i,ims.map(()=>w.qp[2]));lb.classList.add('wide')}))});
 };
