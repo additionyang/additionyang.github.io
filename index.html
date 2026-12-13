@@ -417,13 +417,13 @@ const initStack=el=>{
   const cards=[...el.querySelectorAll('.sc')],N=cards.length;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let phase=0,target=null,hover=false,drag=null,last=performance.now(),S=320;
-  const V=10; // pages visible at once
-  const size=()=>{S=Math.min(el.clientWidth*0.2,250)||0;el.style.setProperty('--s',S+'px');el.style.height=Math.round(S*(1+0.32+0.11*V)+S*0.12)+'px'};
+  const V=N; // every cover visible; the stack stays still
+  const size=()=>{S=Math.min(el.clientWidth*0.17,190)||0;el.style.setProperty('--s',S+'px');el.style.height=Math.round(S*(1+0.32+0.11*V)+S*0.12)+'px'};
   size();addEventListener('resize',size);
   // axonometric (no perspective): equal-size panels skewed into the same plane, stepped up and to the right
   const SK=22,TAN=Math.tan(SK*Math.PI/180);
   cards.forEach(c=>{c._h=0;c._ht=0;c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')c._ht=1});c.addEventListener('pointerleave',()=>c._ht=0)});
-  const place=dt=>{if(el.clientWidth&&Math.abs(el.clientWidth*0.2-S)>1&&S!==250)size();cards.forEach((c,i)=>{let t=((i-phase)%N+N)%N;
+  const place=dt=>{if(el.clientWidth&&Math.abs(el.clientWidth*0.17-S)>1&&S!==190)size();cards.forEach((c,i)=>{let t=((i-phase)%N+N)%N;
     c._h+=(c._ht-c._h)*Math.min(1,(dt||0)*10);
     const slide=c._h*S*0.28;
     const x=t*S*0.36,y=-t*S*0.11+slide;
@@ -432,12 +432,11 @@ const initStack=el=>{
   const tick=now=>{const dt=Math.min(64,now-last)/1000;last=now;
     if(!document.body.contains(el))return;
     if(target!==null){let d=target-phase;d=((d%N)+N*1.5)%N-N/2;phase+=d*Math.min(1,dt*6);if(Math.abs(d)<0.002){phase=target;target=null}}
-    else if(!drag&&!hover&&!still)phase+=dt*0.3;
     place(dt);stackRAF=requestAnimationFrame(tick)};
   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
   el.addEventListener('pointerleave',()=>{hover=false;drag=null});
   el.addEventListener('pointerdown',e=>{drag={x:e.clientX,p:phase,moved:false};target=null;el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;phase=drag.p-dx/(S*0.36)});
+  el.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x)>4)drag.moved=true});
   el.addEventListener('pointerup',e=>{const d=drag;drag=null;if(d&&!d.moved){const c=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.classList&&n.classList.contains('sc'));if(c)openLb(cards.map(x=>{const m=x.querySelector('img');return m.dataset.full||m.src}),+c.dataset.i,cards.map(x=>x.dataset.cap))}});
   el.addEventListener('pointercancel',()=>drag=null);
   place();stackRAF=requestAnimationFrame(tick);
