@@ -45,7 +45,7 @@ a{color:inherit}
 .nm .ig{margin-left:14px;font-size:10px;color:var(--mute)}
 /* framed HMI clips sit on white: no grey placeholder showing at the edges */
 video[src*="_tab"],video[data-lz*="_tab"]{aspect-ratio:1320/886}video.cvsrc{filter:opacity(0)}canvas.vcv{position:absolute;left:0;top:0;display:block;pointer-events:none;transition:opacity .3s}
-.gal figcaption.vcap{text-align:center;font-size:10px;color:var(--mute);margin-top:6px}
+.gal figcaption.vcap{text-align:center;font-size:10px;color:var(--mute);margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -589,7 +589,7 @@ const renderWork=w=>{
 };
 
 const renderDesign=w=>{
-  const g=w.gal.map(x=>x[0]==='s'?`<div class="ssg" style="--c:${x[2]}${x[2]==='3/11'?';padding-inline:5.3%':''}">${x[1].map((u,i)=>`<img src="${u}" alt="${esc(w.zh)} 介面截圖 ${i+1}" loading="lazy" data-i="${i}">`).join('')}</div>`:`<figure style="--c:${x[2]}${x[4]?';margin-top:'+x[4]:''}">${x[0]==='v'?`<video data-lz="${x[1]}" muted loop playsinline autoplay></video>`:`<img src="${x[1]}" alt="${esc(w.zh)}" loading="lazy">`}${x[3]?`<figcaption class="vcap">${esc(x[3])}</figcaption>`:''}</figure>`).join('');
+  const g=w.gal.map(x=>x[0]==='s'?`<div class="ssg" style="--c:${x[2]}${x[2]==='3/11'?';padding-inline:5.3%':''}">${x[1].map((u,i)=>`<img src="${u}" alt="${esc(w.zh)} 介面截圖 ${i+1}" loading="lazy" data-i="${i}">`).join('')}</div>`:`<figure style="--c:${x[2]}${x[4]?';margin-top:'+x[4]:''}">${x[3]?`<figcaption class="vcap">${esc(x[3])}</figcaption>`:''}${x[0]==='v'?`<video data-lz="${x[1]}" muted loop playsinline autoplay></video>`:`<img src="${x[1]}" alt="${esc(w.zh)}" loading="lazy">`}</figure>`).join('');
   document.getElementById('pj').innerHTML=`
    <h1>${esc(w.zh)}</h1><p class="en">${esc(w.en)}, ${w.y}</p>
    <dl class="meta">${w.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
