@@ -343,6 +343,11 @@ main>.view{flex:none}
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.lz)v.src=v.dataset.lz;if(v.autoplay)v.play().catch(()=>{})}else if(v.autoplay&&v.getAttribute('src'))v.pause()}),{rootMargin:'400px'});
 const scan=r=>{if(r.matches&&r.matches('video[data-lz]'))io.observe(r);if(r.querySelectorAll)r.querySelectorAll('video[data-lz]').forEach(v=>io.observe(v))};
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.documentElement,{childList:true,subtree:true})})();
+// returning to a view: restart its looping clips, and reload any that sit frozen on one frame
+(()=>{const kick=()=>setTimeout(()=>{const vs=[...document.querySelectorAll('video[autoplay]')].filter(v=>v.offsetParent&&v.getAttribute('src')),t=vs.map(v=>v.currentTime);
+  vs.forEach(v=>v.play().catch(()=>{}));
+  setTimeout(()=>vs.forEach((v,i)=>{if(v.currentTime===t[i]){const s=v.getAttribute('src');v.src='';v.src=s;v.load();v.play().catch(()=>{})}}),900)},250);
+  addEventListener('hashchange',kick);addEventListener('pageshow',kick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()})})();
 </script>
 <script>
 {
