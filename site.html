@@ -355,12 +355,16 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
   addEventListener('hashchange',kick);addEventListener('pageshow',kick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()})})();
 // every looping clip (not the ones with player controls) is painted onto a canvas laid over it:
 // some Windows/Chrome setups draw a dark seam around a playing <video>; the canvas never gets it
-(()=>{const hook=v=>{if(v.__cv||v.controls)return;v.__cv=1;v.classList.add('cvsrc');const c=document.createElement('canvas');c.className='vcv';v.after(c);const g=c.getContext('2d');
+(()=>{const pairs=new Set();
+ // position, size, opacity and visibility follow the video every frame, even while it is paused (a hover clip fading out)
+ const sync=(v,c)=>{c.style.left=v.offsetLeft+'px';c.style.top=v.offsetTop+'px';c.style.width=v.offsetWidth+'px';c.style.height=v.offsetHeight+'px';
+   const cs=getComputedStyle(v);c.style.opacity=cs.opacity;c.style.transform=cs.transform==='none'?'':cs.transform;c.style.display=cs.display==='none'?'none':'block'};
+ const loop=()=>{pairs.forEach(p=>{if(!p[0].isConnected){p[1].remove();pairs.delete(p);return}if(p[0].offsetParent||p[1].style.display!=='none')sync(p[0],p[1])});requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ const hook=v=>{if(v.__cv||v.controls)return;v.__cv=1;v.classList.add('cvsrc');const c=document.createElement('canvas');c.className='vcv';v.after(c);pairs.add([v,c]);const g=c.getContext('2d');
   const fit=getComputedStyle(v).objectFit;
   const draw=()=>{if(!v.isConnected){c.remove();return}
     const d=devicePixelRatio||1,W=v.offsetWidth,H=v.offsetHeight,w=Math.round(W*d),h=Math.round(H*d);
-    c.style.left=v.offsetLeft+'px';c.style.top=v.offsetTop+'px';c.style.width=W+'px';c.style.height=H+'px';
-    const cs=getComputedStyle(v);c.style.opacity=cs.opacity;c.style.transform=cs.transform==='none'?'':cs.transform;c.style.display=cs.display==='none'?'none':'block';
+    sync(v,c);
     if(w&&h&&v.readyState>=2&&v.videoWidth){if(c.width!==w||c.height!==h){c.width=w;c.height=h}
       let sx=0,sy=0,sw=v.videoWidth,sh=v.videoHeight;
       if(fit==='cover'){const r=Math.max(w/sw,h/sh);const cw=w/r,ch=h/r;sx=(sw-cw)/2;sy=(sh-ch)/2;sw=cw;sh=ch}
