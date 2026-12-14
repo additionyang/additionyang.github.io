@@ -701,7 +701,7 @@ const F=[['"ZCOOL KuaiLe"',22,-0.01,1.2],['Vollkorn',23,0.02,1],['Tinos',24,0.04
 let fi=0,paused=false;
 const apply=()=>{const[f,s,l,lh]=F[fi];Object.assign(logo.style,{fontFamily:f+',sans-serif',fontSize:s+'px',letterSpacing:l+'em',lineHeight:lh})};
 apply();
-logo.addEventListener('mouseenter',()=>paused=true);logo.addEventListener('mouseleave',()=>paused=false);
+logo.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')paused=true});logo.addEventListener('pointerleave',()=>paused=false);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!paused){fi=(fi+1)%F.length;apply()}},120);
 }
 </script>
