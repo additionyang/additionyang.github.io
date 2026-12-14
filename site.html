@@ -46,6 +46,7 @@ a{color:inherit}
 /* framed HMI clips sit on white: no grey placeholder showing at the edges */
 video[src*="_tab"],video[data-lz*="_tab"]{aspect-ratio:1320/886}video.cvsrc{filter:opacity(0)}canvas.vcv{position:absolute;left:0;top:0;display:block;pointer-events:none;transition:opacity .3s}
 .gal figcaption.vcap{text-align:center;font-size:10px;color:var(--mute);margin:0 0 4px}
+#pj .cr.crc{text-align:center}
 </style>
 </head>
 <body>
@@ -595,7 +596,7 @@ const renderDesign=w=>{
    <dl class="meta">${w.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
    <dl class="meta men" lang="en">${w.erows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
    <div class="gal">${g}</div>
-   ${w.cr?`<p class="cr">${esc(w.cr)}</p>`:''}${w.eCr?`<p class="cr ecr" lang="en">${esc(w.eCr)}</p>`:''}
+   ${w.cr?`<p class="cr crc">${esc(w.cr)}</p>`:''}${w.eCr?`<p class="cr ecr crc" lang="en">${esc(w.eCr)}</p>`:''}
    <div class="bkrow"><a class="back" href="#design">← design</a>${w.vr?'<a class="back vrl" href="#" role="button">變奏版</a>':''}</div>`;
   if(w.vr)document.querySelector('#pj .vrl').addEventListener('click',e=>{e.preventDefault();openVg(w.vr)});
   document.querySelectorAll('#pj .ssg').forEach(gr=>{const ims=[...gr.querySelectorAll('img')];
