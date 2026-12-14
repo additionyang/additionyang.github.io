@@ -44,7 +44,7 @@ a{color:inherit}
 }
 .nm .ig{margin-left:14px;font-size:10px;color:var(--mute)}
 /* framed HMI clips sit on white: no grey placeholder showing at the edges */
-figure:has(>video[src*="_tab"]),figure:has(>video[data-lz*="_tab"]){position:relative}video[src*="_tab"],video[data-lz*="_tab"]{display:block;width:100%;aspect-ratio:1320/886;opacity:0}canvas.vcv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+video[src*="_tab"],video[data-lz*="_tab"]{aspect-ratio:1320/886}video.cvsrc{filter:opacity(0)}canvas.vcv{position:absolute;left:0;top:0;display:block;pointer-events:none;transition:opacity .3s}
 </style>
 </head>
 <body>
@@ -351,13 +351,24 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
   vs.forEach(v=>v.play().catch(()=>{}));
   setTimeout(()=>vs.forEach((v,i)=>{if(v.currentTime===t[i]){const s=v.getAttribute('src');v.src='';v.src=s;v.load();v.play().catch(()=>{})}}),900)},250);
   addEventListener('hashchange',kick);addEventListener('pageshow',kick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()})})();
-// framed HMI clips are painted onto a canvas: some Windows/Chrome setups draw a dark seam around a playing <video>
-(()=>{const hook=v=>{if(v.__cv)return;v.__cv=1;const c=document.createElement('canvas');c.className='vcv';v.after(c);const g=c.getContext('2d');
-  const draw=()=>{if(!v.isConnected)return;const r=v.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);
-    if(w&&h){if(c.width!==w||c.height!==h){c.width=w;c.height=h}if(v.readyState>=2){g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(v,0,0,w,h)}}
+// every looping clip (not the ones with player controls) is painted onto a canvas laid over it:
+// some Windows/Chrome setups draw a dark seam around a playing <video>; the canvas never gets it
+(()=>{const hook=v=>{if(v.__cv||v.controls)return;v.__cv=1;v.classList.add('cvsrc');const c=document.createElement('canvas');c.className='vcv';v.after(c);const g=c.getContext('2d');
+  const fit=getComputedStyle(v).objectFit;
+  const draw=()=>{if(!v.isConnected){c.remove();return}
+    const d=devicePixelRatio||1,W=v.offsetWidth,H=v.offsetHeight,w=Math.round(W*d),h=Math.round(H*d);
+    c.style.left=v.offsetLeft+'px';c.style.top=v.offsetTop+'px';c.style.width=W+'px';c.style.height=H+'px';
+    const cs=getComputedStyle(v);c.style.opacity=cs.opacity;c.style.transform=cs.transform==='none'?'':cs.transform;c.style.display=cs.display==='none'?'none':'block';
+    if(w&&h&&v.readyState>=2&&v.videoWidth){if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+      let sx=0,sy=0,sw=v.videoWidth,sh=v.videoHeight;
+      if(fit==='cover'){const r=Math.max(w/sw,h/sh);const cw=w/r,ch=h/r;sx=(sw-cw)/2;sy=(sh-ch)/2;sw=cw;sh=ch}
+      g.clearRect(0,0,w,h);g.drawImage(v,sx,sy,sw,sh,0,0,w,h)}
     v.requestVideoFrameCallback?v.requestVideoFrameCallback(draw):requestAnimationFrame(draw)};
-  draw();v.addEventListener('loadeddata',draw,{once:true})};
- const scan=r=>{if(!r.querySelectorAll)return;if(r.matches&&r.matches('video[data-lz*="_tab"],video[src*="_tab"]'))hook(r);r.querySelectorAll('video[data-lz*="_tab"],video[src*="_tab"]').forEach(hook)};
+  ['loadeddata','seeked','play'].forEach(e=>v.addEventListener(e,()=>requestAnimationFrame(draw)));draw();
+  const ro=new ResizeObserver(()=>requestAnimationFrame(draw));ro.observe(v)};
+ const sel='video:not([controls])';
+ const scan=r=>{if(!r.querySelectorAll)return;if(r.matches&&r.matches(sel))hook(r);r.querySelectorAll(sel).forEach(hook)};
+ scan(document.documentElement);
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.documentElement,{childList:true,subtree:true})})();
 </script>
 <script>
