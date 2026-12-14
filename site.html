@@ -354,11 +354,12 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
 // returning to a view: restart its looping clips, and reload any that sit frozen on one frame
 (()=>{const kick=()=>setTimeout(()=>{const vs=[...document.querySelectorAll('video[autoplay]')].filter(v=>v.offsetParent&&v.getAttribute('src')),t=vs.map(v=>v.currentTime);
   vs.forEach(v=>v.play().catch(()=>{}));
-  setTimeout(()=>vs.forEach((v,i)=>{if(v.currentTime===t[i]){const s=v.getAttribute('src');v.src='';v.src=s;v.load();v.play().catch(()=>{})}}),900)},250);
+  setTimeout(()=>vs.forEach((v,i)=>{if(v.currentTime===t[i]&&!v.paused&&v.readyState<3){const s=v.getAttribute('src');v.src='';v.src=s;v.load();v.play().catch(()=>{})}}),2500)},250);
   addEventListener('hashchange',kick);addEventListener('pageshow',kick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()})})();
 // every looping clip (not the ones with player controls) is painted onto a canvas laid over it:
 // some Windows/Chrome setups draw a dark seam around a playing <video>; the canvas never gets it
-(()=>{const pairs=new Set();
+(()=>{if(!/Windows/.test(navigator.userAgent))return; // the seam only shows up on Windows; phones keep plain <video>, which plays smoother
+ const pairs=new Set();
  // position, size, opacity and visibility follow the video every frame, even while it is paused (a hover clip fading out)
  const sync=(v,c)=>{c.style.left=v.offsetLeft+'px';c.style.top=v.offsetTop+'px';c.style.width=v.offsetWidth+'px';c.style.height=v.offsetHeight+'px';
    const cs=getComputedStyle(v);c.style.opacity=cs.opacity;c.style.transform=cs.transform==='none'?'':cs.transform;c.style.display=cs.display==='none'?'none':'block'};
