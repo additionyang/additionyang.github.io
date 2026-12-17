@@ -352,9 +352,9 @@ main>.view{flex:none}
 const scan=r=>{if(r.matches&&r.matches('video[data-lz]'))io.observe(r);if(r.querySelectorAll)r.querySelectorAll('video[data-lz]').forEach(v=>io.observe(v))};
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.documentElement,{childList:true,subtree:true})})();
 // returning to a view: restart its looping clips, and reload any that sit frozen on one frame
-(()=>{const kick=()=>setTimeout(()=>{const vs=[...document.querySelectorAll('video[autoplay]')].filter(v=>v.offsetParent&&v.getAttribute('src')),t=vs.map(v=>v.currentTime);
+(()=>{const kick=()=>setTimeout(()=>{const vs=[...document.querySelectorAll('video[autoplay]')].filter(v=>v.offsetParent&&v.getAttribute('src')),t=vs.map(v=>v.currentTime),got=v=>v.buffered.length?v.buffered.end(v.buffered.length-1):0,b=vs.map(got);
   vs.forEach(v=>v.play().catch(()=>{}));
-  setTimeout(()=>vs.forEach((v,i)=>{if(v.currentTime===t[i]&&!v.paused&&v.readyState<3){const s=v.getAttribute('src');v.src='';v.src=s;v.load();v.play().catch(()=>{})}}),2500)},250);
+  setTimeout(()=>vs.forEach((v,i)=>{if(v.currentTime===t[i]&&got(v)===b[i]&&!v.paused&&v.readyState<3){const s=v.getAttribute('src');v.src='';v.src=s;v.load();v.play().catch(()=>{})}}),8000)},250);
   addEventListener('hashchange',kick);addEventListener('pageshow',kick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()})})();
 // every looping clip (not the ones with player controls) is painted onto a canvas laid over it:
 // some Windows/Chrome setups draw a dark seam around a playing <video>; the canvas never gets it
@@ -366,6 +366,8 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
  const loop=()=>{pairs.forEach(p=>{if(!p[0].isConnected){p[1].remove();pairs.delete(p);return}if(p[0].offsetParent||p[1].style.display!=='none')sync(p[0],p[1])});requestAnimationFrame(loop)};requestAnimationFrame(loop);
  const hook=v=>{if(v.__cv||v.controls)return;v.__cv=1;v.classList.add('cvsrc');const c=document.createElement('canvas');c.className='vcv';v.after(c);pairs.add([v,c]);const g=c.getContext('2d');
   const fit=getComputedStyle(v).objectFit;
+  // at most one draw waits at a time: every loop fires "seeked", and each event used to start another endless draw chain
+  let cb=0,raf=0;const ask=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
   const draw=()=>{if(!v.isConnected){c.remove();return}
     const d=devicePixelRatio||1,W=v.offsetWidth,H=v.offsetHeight,w=Math.round(W*d),h=Math.round(H*d);
     sync(v,c);
@@ -373,9 +375,9 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
       let sx=0,sy=0,sw=v.videoWidth,sh=v.videoHeight;
       if(fit==='cover'){const r=Math.max(w/sw,h/sh);const cw=w/r,ch=h/r;sx=(sw-cw)/2;sy=(sh-ch)/2;sw=cw;sh=ch}
       g.clearRect(0,0,w,h);g.drawImage(v,sx,sy,sw,sh,0,0,w,h)}
-    v.requestVideoFrameCallback?v.requestVideoFrameCallback(draw):requestAnimationFrame(draw)};
-  ['loadeddata','seeked','play'].forEach(e=>v.addEventListener(e,()=>requestAnimationFrame(draw)));draw();
-  const ro=new ResizeObserver(()=>requestAnimationFrame(draw));ro.observe(v)};
+    if(v.requestVideoFrameCallback){if(!cb)cb=v.requestVideoFrameCallback(()=>{cb=0;draw()})}else if(!v.paused)ask()};
+  ['loadeddata','seeked','play'].forEach(e=>v.addEventListener(e,ask));draw();
+  const ro=new ResizeObserver(ask);ro.observe(v)};
  const sel='video:not([controls])';
  const scan=r=>{if(!r.querySelectorAll)return;if(r.matches&&r.matches(sel))hook(r);r.querySelectorAll(sel).forEach(hook)};
  scan(document.documentElement);
@@ -409,7 +411,7 @@ const media=w=>{
   const base=`<img src="${w.cv||img(w.k,0)}" alt="${esc(w.zh)}" loading="lazy">`;
   if(w.sw){
     const hover=w.hvv?`<video class="hv" src="${w.hvv}" muted loop playsinline preload="none"></video>`:`<img class="hv" src="${w.hv||img(w.k,0)}" alt="">`;
-    return base+`<video class="on" src="${w.vs||`m/${w.k}.mp4`}" muted loop playsinline autoplay preload="auto"></video>`+hover;
+    return base+`<video class="on" data-lz="${w.vs||`m/${w.k}.mp4`}" muted loop playsinline autoplay preload="none"></video>`+hover;
   }
   return base+(w.hv?`<img class="hv" src="${w.hv}" alt="" loading="lazy">`:'')+(w.vid&&!w.hv?`<video data-lz="${w.vs||`m/${w.k}.mp4`}" muted loop playsinline preload="none"></video>`:'');
 };
@@ -699,7 +701,7 @@ addEventListener('resize',()=>lay());try{document.fonts.ready.then(()=>setTimeou
 addEventListener('hashchange',()=>setTimeout(()=>lay(),30));setTimeout(()=>lay(true),30);}
 addEventListener('hashchange',route);route();
 // keep looping clips running: some browsers stall a muted loop after a seek or when it scrolls back into view
-const kick=v=>{if(v.paused&&!v.closest('[hidden]'))v.play().catch(()=>{})};
+const kick=v=>{if(!v.paused||!v.getAttribute('src')||v.closest('[hidden]'))return;const r=v.getBoundingClientRect();if(r.bottom>-400&&r.top<innerHeight+400)v.play().catch(()=>{})};
 
 setInterval(()=>document.querySelectorAll('video[autoplay]').forEach(kick),2000);
 
