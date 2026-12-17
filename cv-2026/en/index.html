@@ -15,7 +15,7 @@ h1{font-size:16px;line-height:1.4;font-weight:400;margin:0}
 h2{font-size:13px;font-weight:400;color:#999;margin:30px 0 6px}
 p{margin:0}
 header{display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1.5fr);gap:30px 18px}
-header,h1{line-height:20px}h1{grid-column:1/-1}address{grid-column:1/3;font-style:normal;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}header+h2{margin-top:64px}
+header,h1{line-height:20px}h1{grid-column:1/-1}header>p{grid-column:1/3;align-self:center}address{grid-column:3;font-style:normal;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}header+h2{margin-top:64px}
 ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 li{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1.5fr);gap:2px 18px;padding:6px 0;border-bottom:1px solid var(--line)}
 li>span{color:var(--mute);font-variant-numeric:tabular-nums}
@@ -29,7 +29,7 @@ li img{display:block;align-self:center;width:72px;height:auto;outline:1px solid 
  li.on img{opacity:1;transition:opacity .2s}
 }
 @media(max-width:700px){
- main{padding:24px 18px 40px}header{grid-template-columns:minmax(0,1fr);gap:20px}address{grid-column:1;margin-top:16px}header+h2{margin-top:48px}
+ main{padding:24px 18px 40px}header{grid-template-columns:minmax(0,1fr);gap:20px}header>p{grid-column:1;margin-top:16px}address{grid-column:1}header+h2{margin-top:48px}
  li{grid-template-columns:minmax(0,1fr) 72px;grid-template-rows:auto auto 1fr;gap:0 14px}li>*{grid-column:1}li:not(:has(img))>*{grid-column:1/-1}li img{grid-column:2;grid-row:1/4}
 }
 @media(hover:none) and (min-width:701px){li{grid-template-columns:84px minmax(0,1fr) minmax(0,1.5fr) 72px}}
@@ -45,15 +45,15 @@ dialog img{display:block;width:min(80vw,360px);max-height:70vh;object-fit:contai
 <main>
 <header>
 <h1>addition yang <span lang="zh-Hant">楊馥嘉</span></h1>
-<address><a href="mailto:a0193018@gmail.com">a0193018@gmail.com</a><a href="https://additionyang.github.io/">additionyang.github.io</a></address>
 <p>Born in 1998 in Taoyuan, Taiwan, addition works with parting, interfaces, and materiality. She is drawn to how different motives arrive at the same gesture, and how one motive takes different gestures. Absorbing everyday obstacles, her practice yields side stories and side dishes.</p>
+<address><a href="mailto:a0193018@gmail.com">a0193018@gmail.com</a><a href="https://additionyang.github.io/">additionyang.github.io</a></address>
 </header>
 
 <h2>Freelance design</h2>
 <ul>
 <li><span>2026</span><b>Preliminary review presentation</b><p>Advanced EV International Expansion Program, Industrial Development Administration, Ministry of Economic Affairs</p><img src="../i/slide-960.jpg" srcset="../i/slide-320.jpg 320w, ../i/slide-400.jpg 400w, ../i/slide-480.jpg 480w, ../i/slide-640.jpg 640w, ../i/slide-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Cover of the preliminary review presentation"></li>
 <li><span>2025</span><b>Key visual and poster</b><p>recurring issue, solo exhibition, Pièce</p><img src="../i/poster-960.jpg" srcset="../i/poster-320.jpg 320w, ../i/poster-400.jpg 400w, ../i/poster-480.jpg 480w, ../i/poster-640.jpg 640w, ../i/poster-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Poster for the recurring issue solo exhibition: a bus interior at dusk with orange dates and title"></li>
-<li><span>2022–2025</span><b>Visual design</b><p>DIYgreen, Institute of Environmental Engineering, National Yang Ming Chiao Tung University. Photography, posters, display panels</p><img src="../i/diy-960.jpg" srcset="../i/diy-320.jpg 320w, ../i/diy-400.jpg 400w, ../i/diy-480.jpg 480w, ../i/diy-640.jpg 640w, ../i/diy-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Lettuce growing in a green modular planter"></li>
+<li><span>2022–2025</span><b>Visual design</b><p>DIYgreen, Institute of Environmental Engineering, National Yang Ming Chiao Tung University. Photography, posters</p><img src="../i/diy-960.jpg" srcset="../i/diy-320.jpg 320w, ../i/diy-400.jpg 400w, ../i/diy-480.jpg 480w, ../i/diy-640.jpg 640w, ../i/diy-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Lettuce growing in a green modular planter"></li>
 <li><span>2022–2024</span><b><a href="https://additionyang.github.io/#x-platform-hmi">In-vehicle interface design (HMI)</a></b><p>Electric logistics vehicle. Day and night versions with an interactive prototype; Taiwan design patent D230486</p><img src="../i/hmi-960.jpg" srcset="../i/hmi-320.jpg 320w, ../i/hmi-400.jpg 400w, ../i/hmi-480.jpg 480w, ../i/hmi-640.jpg 640w, ../i/hmi-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Centre display interface in an electric logistics vehicle"></li>
 <li><span>2022</span><b>Vehicle graphics</b><p>Wulai Scenic Train, Forestry Bureau</p><img src="../i/tram-960.jpg" srcset="../i/tram-320.jpg 320w, ../i/tram-400.jpg 400w, ../i/tram-480.jpg 480w, ../i/tram-640.jpg 640w, ../i/tram-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Red and black Wulai train at a hillside platform, with pink flower graphics"></li>
 <li><span>2021</span><b>Product visuals and animation</b><p>EZGLASS</p><img src="../i/ez.webp" alt="Animation of a white handheld device rotating"></li>
@@ -79,7 +79,7 @@ dialog img{display:block;width:min(80vw,360px);max-height:70vh;object-fit:contai
 
 <h2>Skills and languages</h2>
 <ul>
-<li><span>Graphics</span><b>Photoshop, Illustrator, Lightroom, Premiere</b></li>
+<li><span>Graphics</span><b>Adobe Photoshop, Illustrator, Lightroom, Premiere</b></li>
 <li><span>Interface</span><b>Adobe XD, Figma</b></li>
 <li><span>3D</span><b>SolidWorks</b></li>
 <li><span>Languages</span><b>Mandarin Chinese (native), <span class="nw">English (TOEIC 955)</span></b></li>
