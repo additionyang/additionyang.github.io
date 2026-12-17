@@ -20,6 +20,7 @@ ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 li{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1.5fr);gap:2px 18px;padding:6px 0;border-bottom:1px solid var(--line)}
 li>span{color:var(--mute);font-variant-numeric:tabular-nums}
 b{font-weight:400}
+.nw{white-space:nowrap}
 @media(min-width:701px){li>b:last-child{grid-column:2/-1}}
 b a{text-decoration:none}b a:focus-visible{text-decoration:underline}
 li img{display:block;align-self:center;width:72px;height:auto;outline:1px solid var(--line);outline-offset:-1px}
@@ -29,7 +30,7 @@ li img{display:block;align-self:center;width:72px;height:auto;outline:1px solid 
 }
 @media(max-width:700px){
  main{padding:24px 18px 40px}header{grid-template-columns:minmax(0,1fr);gap:20px}address{grid-column:1;margin-top:16px}header+h2{margin-top:48px}
- li{grid-template-columns:minmax(0,1fr) 72px;grid-template-rows:auto auto 1fr;gap:0 14px}li>*{grid-column:1}li img{grid-column:2;grid-row:1/4}
+ li{grid-template-columns:minmax(0,1fr) 72px;grid-template-rows:auto auto 1fr;gap:0 14px}li>*{grid-column:1}li:not(:has(img))>*{grid-column:1/-1}li img{grid-column:2;grid-row:1/4}
 }
 @media(hover:none) and (min-width:701px){li{grid-template-columns:84px minmax(0,1fr) minmax(0,1.5fr) 72px}}
 dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;outline:none}
@@ -50,13 +51,13 @@ dialog img{display:block;width:min(80vw,360px);max-height:70vh;object-fit:contai
 
 <h2>Freelance design</h2>
 <ul>
-<li><span>2026</span><b>Preliminary review presentation</b><p>Advanced Energy-Saving Vehicle International Expansion Program, Industrial Development Administration, Ministry of Economic Affairs</p><img src="../i/slide-960.jpg" srcset="../i/slide-320.jpg 320w, ../i/slide-400.jpg 400w, ../i/slide-480.jpg 480w, ../i/slide-640.jpg 640w, ../i/slide-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Cover of the preliminary review presentation"></li>
+<li><span>2026</span><b>Preliminary review presentation</b><p>Advanced EV International Expansion Program, Industrial Development Administration, Ministry of Economic Affairs</p><img src="../i/slide-960.jpg" srcset="../i/slide-320.jpg 320w, ../i/slide-400.jpg 400w, ../i/slide-480.jpg 480w, ../i/slide-640.jpg 640w, ../i/slide-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Cover of the preliminary review presentation"></li>
 <li><span>2025</span><b>Key visual and poster</b><p>recurring issue, solo exhibition, Pièce</p><img src="../i/poster-960.jpg" srcset="../i/poster-320.jpg 320w, ../i/poster-400.jpg 400w, ../i/poster-480.jpg 480w, ../i/poster-640.jpg 640w, ../i/poster-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Poster for the recurring issue solo exhibition: a bus interior at dusk with orange dates and title"></li>
 <li><span>2022–2025</span><b>Visual design</b><p>DIYgreen, Institute of Environmental Engineering, National Yang Ming Chiao Tung University. Photography, posters, display panels</p><img src="../i/diy-960.jpg" srcset="../i/diy-320.jpg 320w, ../i/diy-400.jpg 400w, ../i/diy-480.jpg 480w, ../i/diy-640.jpg 640w, ../i/diy-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Lettuce growing in a green modular planter"></li>
 <li><span>2022–2024</span><b><a href="https://additionyang.github.io/#x-platform-hmi">In-vehicle interface design (HMI)</a></b><p>Electric logistics vehicle. Day and night versions with an interactive prototype; Taiwan design patent D230486</p><img src="../i/hmi-960.jpg" srcset="../i/hmi-320.jpg 320w, ../i/hmi-400.jpg 400w, ../i/hmi-480.jpg 480w, ../i/hmi-640.jpg 640w, ../i/hmi-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Centre display interface in an electric logistics vehicle"></li>
 <li><span>2022</span><b>Vehicle graphics</b><p>Wulai Scenic Train, Forestry Bureau</p><img src="../i/tram-960.jpg" srcset="../i/tram-320.jpg 320w, ../i/tram-400.jpg 400w, ../i/tram-480.jpg 480w, ../i/tram-640.jpg 640w, ../i/tram-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Red and black Wulai train at a hillside platform, with pink flower graphics"></li>
 <li><span>2021</span><b>Product visuals and animation</b><p>EZGLASS</p><img src="../i/ez.webp" alt="Animation of a white handheld device rotating"></li>
-<li><span>2021</span><b>Packaging design</b><p>Strawberry gift box, <span lang="zh-Hant">戀上甜美 × 知果堂</span></p><img src="../i/box-960.jpg" srcset="../i/box-320.jpg 320w, ../i/box-400.jpg 400w, ../i/box-480.jpg 480w, ../i/box-640.jpg 640w, ../i/box-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="White strawberry gift box with a flower-shaped window"></li>
+<li><span>2021</span><b>Packaging design</b><p>Strawberry gift box</p><img src="../i/box-960.jpg" srcset="../i/box-320.jpg 320w, ../i/box-400.jpg 400w, ../i/box-480.jpg 480w, ../i/box-640.jpg 640w, ../i/box-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="White strawberry gift box with a flower-shaped window"></li>
 </ul>
 
 <h2>Works and exhibitions</h2>
@@ -72,7 +73,7 @@ dialog img{display:block;width:min(80vw,360px);max-height:70vh;object-fit:contai
 
 <h2>Education</h2>
 <ul>
-<li><span>2020–2027</span><b>National Yang Ming Chiao Tung University</b><p>Graduate Institute of Applied Arts, MA (expected 2027)</p></li>
+<li><span>2020–2027</span><b>National Yang Ming Chiao Tung University</b><p>Graduate Institute of Applied Arts, <span class="nw">MA (expected 2027)</span></p></li>
 <li><span>2016–2020</span><b>National Cheng Kung University</b><p>Department of Industrial Design, BA</p></li>
 </ul>
 
@@ -81,7 +82,7 @@ dialog img{display:block;width:min(80vw,360px);max-height:70vh;object-fit:contai
 <li><span>Graphics</span><b>Photoshop, Illustrator, Lightroom, Premiere</b></li>
 <li><span>Interface</span><b>Adobe XD, Figma</b></li>
 <li><span>3D</span><b>SolidWorks</b></li>
-<li><span>Languages</span><b>Mandarin Chinese (native), English (TOEIC 955)</b></li>
+<li><span>Languages</span><b>Mandarin Chinese (native), <span class="nw">English (TOEIC 955)</span></b></li>
 </ul>
 </main>
 <dialog id="big"><img></dialog>

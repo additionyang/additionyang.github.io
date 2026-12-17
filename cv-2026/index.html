@@ -20,6 +20,7 @@ ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 li{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1.5fr);gap:2px 18px;padding:6px 0;border-bottom:1px solid var(--line)}
 li>span{color:var(--mute);font-variant-numeric:tabular-nums}
 b{font-weight:400}
+.nw{white-space:nowrap}
 @media(min-width:701px){li>b:last-child{grid-column:2/-1}}
 b a{text-decoration:none}b a:focus-visible{text-decoration:underline}
 li img{display:block;align-self:center;width:72px;height:auto;outline:1px solid var(--line);outline-offset:-1px}
@@ -29,7 +30,7 @@ li img{display:block;align-self:center;width:72px;height:auto;outline:1px solid 
 }
 @media(max-width:700px){
  main{padding:24px 18px 40px}header{grid-template-columns:minmax(0,1fr);gap:20px}address{grid-column:1;margin-top:16px}header+h2{margin-top:48px}
- li{grid-template-columns:minmax(0,1fr) 72px;grid-template-rows:auto auto 1fr;gap:0 14px}li>*{grid-column:1}li img{grid-column:2;grid-row:1/4}
+ li{grid-template-columns:minmax(0,1fr) 72px;grid-template-rows:auto auto 1fr;gap:0 14px}li>*{grid-column:1}li:not(:has(img))>*{grid-column:1/-1}li img{grid-column:2;grid-row:1/4}
 }
 @media(hover:none) and (min-width:701px){li{grid-template-columns:84px minmax(0,1fr) minmax(0,1.5fr) 72px}}
 dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;outline:none}
