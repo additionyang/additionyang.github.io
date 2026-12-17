@@ -32,6 +32,10 @@ li img{display:block;width:72px;height:auto;outline:1px solid var(--line);outlin
  li{grid-template-columns:minmax(0,1fr) 72px;grid-template-rows:auto auto 1fr;gap:0 14px}li>*{grid-column:1}li img{grid-column:2;grid-row:1/4}
 }
 @media(hover:none) and (min-width:701px){li{grid-template-columns:84px minmax(0,1fr) minmax(0,1.5fr) 72px}}
+dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;outline:none}
+dialog::backdrop{background:rgba(255,255,255,.88)}
+dialog img{display:block;width:min(80vw,360px);max-height:70vh;object-fit:contain}
+@media(hover:none),(max-width:700px){li img{cursor:pointer}}
 @media print{main{padding:0}h2{margin-top:22px}li{padding:6px 0}li img{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -61,14 +65,14 @@ li img{display:block;width:72px;height:auto;outline:1px solid var(--line);outlin
 <li><span>2026</span><b><a href="https://additionyang.github.io/#ingredient-reader">成分表讀者</a></b><p>現成物、數位輸出，「BOOM ART 美術館便利商店計畫」，勤美術館</p><img src="i/cover-960.jpg" srcset="i/cover-320.jpg 320w, i/cover-400.jpg 400w, i/cover-480.jpg 480w, i/cover-640.jpg 640w, i/cover-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="〈成分表讀者〉展場，灰色斜面之後露出一角紅色零食貨架"></li>
 <li><span>2025</span><b><a href="https://additionyang.github.io/#recurring-issue">觀後感</a></b><p>個展，錄像，4'20"，Pièce</p><img src="i/sky-960.jpg" srcset="i/sky-320.jpg 320w, i/sky-400.jpg 400w, i/sky-480.jpg 480w, i/sky-640.jpg 640w, i/sky-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="《觀後感》影片畫面：雲層，字幕「喜歡都可以試試看喔」"></li>
 <li><span>2025</span><b><a href="https://additionyang.github.io/#grapefruit">誰授權他們為那顆葡萄柚命名</a></b><p>共同設攤、行為、小誌，牯嶺街書香市集</p><img src="i/dome-720.jpg" srcset="i/dome-240.jpg 240w, i/dome-300.jpg 300w, i/dome-360.jpg 360w, i/dome-480.jpg 480w, i/dome-720.jpg 720w" sizes="(max-width:700px) 72px, 240px" style="--w:240px" alt="米色底上一顆橘色的透明圓形物件"></li>
-<li><span>2025</span><b>出售地景：游婷雯個展</b><p>展覽論述協力，中興文化園區</p></li>
+<li><span>2025</span><b>出售地景：游婷雯個展</b><p>展覽論述共同撰文，中興文化園區</p></li>
 <li><span>2025</span><b><a href="https://additionyang.github.io/#unworkable">工作所有不可工作的</a></b><p>新詩，藍花楹創作獎佳作</p></li>
 <li><span>2022</span><b><a href="https://additionyang.github.io/#inside-outside">科技的皮</a></b><p>錄像，5'30"，跨文化電影放映會</p><img src="i/skin-960.jpg" srcset="i/skin-320.jpg 320w, i/skin-400.jpg 400w, i/skin-480.jpg 480w, i/skin-640.jpg 640w, i/skin-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="〈科技的皮〉錄像畫面"></li>
 </ul>
 
 <h2>學歷</h2>
 <ul>
-<li><span>2020–</span><b>國立陽明交通大學</b><p>應用藝術研究所，碩士在學</p></li>
+<li><span>2020–2027</span><b>國立陽明交通大學</b><p>應用藝術研究所，碩士在學（預計 2027 畢業）</p></li>
 <li><span>2016–2020</span><b>國立成功大學</b><p>工業設計學系，學士</p></li>
 </ul>
 
@@ -80,14 +84,22 @@ li img{display:block;width:72px;height:auto;outline:1px solid var(--line);outlin
 <li><span>語言</span><b>英文 TOEIC 955</b></li>
 </ul>
 </main>
+<dialog id="big"><img></dialog>
 <script>
 {
  const fine=matchMedia('(hover:hover) and (min-width:701px)');
+ const big=document.getElementById('big');big.addEventListener('click',()=>big.close());
  const put=(li,x,y)=>{const m=li.querySelector('img');if(!m||!fine.matches)return;
   const w=m.offsetWidth,h=m.offsetHeight||160,X=Math.round(x+24+w>innerWidth?Math.max(8,x-w-24):x+24),Y=Math.round(Math.max(12,Math.min(y-h/2,innerHeight-h-12)));
   m.style.transform=`translate(${X}px,${Y}px)`;li.classList.add('on')};
  for(const li of document.querySelectorAll('li')){
   if(!li.querySelector('img'))continue;
+  const t=li.querySelector('img');
+  const open=()=>{if(fine.matches)return;const b=big.firstChild;b.src=t.getAttribute('src');b.alt=t.alt;big.showModal()};
+  t.addEventListener('click',open);
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  const role=()=>{if(fine.matches){t.removeAttribute('role');t.removeAttribute('tabindex')}else{t.setAttribute('role','button');t.tabIndex=0}};
+  role();fine.addEventListener('change',role);
   li.addEventListener('mousemove',e=>put(li,e.clientX,e.clientY));
   li.addEventListener('mouseleave',()=>li.classList.remove('on'));
   li.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const r=e.target.getBoundingClientRect();put(li,r.right,r.top)});

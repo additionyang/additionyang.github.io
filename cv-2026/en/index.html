@@ -32,6 +32,10 @@ li img{display:block;width:72px;height:auto;outline:1px solid var(--line);outlin
  li{grid-template-columns:minmax(0,1fr) 72px;grid-template-rows:auto auto 1fr;gap:0 14px}li>*{grid-column:1}li img{grid-column:2;grid-row:1/4}
 }
 @media(hover:none) and (min-width:701px){li{grid-template-columns:84px minmax(0,1fr) minmax(0,1.5fr) 72px}}
+dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;outline:none}
+dialog::backdrop{background:rgba(255,255,255,.88)}
+dialog img{display:block;width:min(80vw,360px);max-height:70vh;object-fit:contain}
+@media(hover:none),(max-width:700px){li img{cursor:pointer}}
 @media print{main{padding:0}h2{margin-top:22px}li{padding:6px 0}li img{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -61,14 +65,14 @@ li img{display:block;width:72px;height:auto;outline:1px solid var(--line);outlin
 <li><span>2026</span><b><a href="https://additionyang.github.io/#ingredient-reader">ingredient reader</a></b><p>Readymade, digital print, “BOOM ART: Museum Convenience Store Project”, CMP inspiration</p><img src="../i/cover-960.jpg" srcset="../i/cover-320.jpg 320w, ../i/cover-400.jpg 400w, ../i/cover-480.jpg 480w, ../i/cover-640.jpg 640w, ../i/cover-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="A corner of a red snack shelf behind a grey slanted wall"></li>
 <li><span>2025</span><b><a href="https://additionyang.github.io/#recurring-issue">recurring issue</a></b><p>Solo exhibition, video, 4'20", Pièce</p><img src="../i/sky-960.jpg" srcset="../i/sky-320.jpg 320w, ../i/sky-400.jpg 400w, ../i/sky-480.jpg 480w, ../i/sky-640.jpg 640w, ../i/sky-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Clouds with a subtitle, still from recurring issue"></li>
 <li><span>2025</span><b><a href="https://additionyang.github.io/#grapefruit">how we eat grapefruit</a></b><p>Co-run booth, performance, zine, Guling Street Book Fair</p><img src="../i/dome-720.jpg" srcset="../i/dome-240.jpg 240w, ../i/dome-300.jpg 300w, ../i/dome-360.jpg 360w, ../i/dome-480.jpg 480w, ../i/dome-720.jpg 720w" sizes="(max-width:700px) 72px, 240px" style="--w:240px" alt="An orange translucent round object on a beige ground"></li>
-<li><span>2025</span><b>Selling Landscape — Yu Ting-Wen: Solo Exhibition</b><p>Contribution to the exhibition text, Chung Hsing Cultural and Creative Park</p></li>
+<li><span>2025</span><b>Selling Landscape — Yu Ting-Wen: Solo Exhibition</b><p>Co-author of the exhibition text, Chung Hsing Cultural and Creative Park</p></li>
 <li><span>2025</span><b><a href="https://additionyang.github.io/#unworkable">working all that is unworkable</a></b><p>Poetry, honorable mention, Jacaranda Creative Award</p></li>
 <li><span>2022</span><b><a href="https://additionyang.github.io/#inside-outside">inside outside</a></b><p>Video, 5'30", Cross-Cultural Cinema Screening</p><img src="../i/skin-960.jpg" srcset="../i/skin-320.jpg 320w, ../i/skin-400.jpg 400w, ../i/skin-480.jpg 480w, ../i/skin-640.jpg 640w, ../i/skin-960.jpg 960w" sizes="(max-width:700px) 72px, 320px" style="--w:320px" alt="Still from inside outside"></li>
 </ul>
 
 <h2>Education</h2>
 <ul>
-<li><span>2020–</span><b>National Yang Ming Chiao Tung University</b><p>Graduate Institute of Applied Arts, MA in progress</p></li>
+<li><span>2020–2027</span><b>National Yang Ming Chiao Tung University</b><p>Graduate Institute of Applied Arts, MA (expected 2027)</p></li>
 <li><span>2016–2020</span><b>National Cheng Kung University</b><p>Department of Industrial Design, BA</p></li>
 </ul>
 
@@ -80,14 +84,22 @@ li img{display:block;width:72px;height:auto;outline:1px solid var(--line);outlin
 <li><span>Languages</span><b>Mandarin Chinese (native), English (TOEIC 955)</b></li>
 </ul>
 </main>
+<dialog id="big"><img></dialog>
 <script>
 {
  const fine=matchMedia('(hover:hover) and (min-width:701px)');
+ const big=document.getElementById('big');big.addEventListener('click',()=>big.close());
  const put=(li,x,y)=>{const m=li.querySelector('img');if(!m||!fine.matches)return;
   const w=m.offsetWidth,h=m.offsetHeight||160,X=Math.round(x+24+w>innerWidth?Math.max(8,x-w-24):x+24),Y=Math.round(Math.max(12,Math.min(y-h/2,innerHeight-h-12)));
   m.style.transform=`translate(${X}px,${Y}px)`;li.classList.add('on')};
  for(const li of document.querySelectorAll('li')){
   if(!li.querySelector('img'))continue;
+  const t=li.querySelector('img');
+  const open=()=>{if(fine.matches)return;const b=big.firstChild;b.src=t.getAttribute('src');b.alt=t.alt;big.showModal()};
+  t.addEventListener('click',open);
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  const role=()=>{if(fine.matches){t.removeAttribute('role');t.removeAttribute('tabindex')}else{t.setAttribute('role','button');t.tabIndex=0}};
+  role();fine.addEventListener('change',role);
   li.addEventListener('mousemove',e=>put(li,e.clientX,e.clientY));
   li.addEventListener('mouseleave',()=>li.classList.remove('on'));
   li.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const r=e.target.getBoundingClientRect();put(li,r.right,r.top)});
