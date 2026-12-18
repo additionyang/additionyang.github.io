@@ -795,7 +795,7 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
     const q={el:a,im,href,w,h,x,y,hx:x,hy:y,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(q);a.addEventListener('pointerenter',()=>q.hold=1);a.addEventListener('pointerleave',()=>q.hold=0)}};
   cards.forEach(c=>mk(c,[0,2]));
   // a few more for the empty stretch at the bottom
-  cards.forEach((c,i)=>mk(c,i%2?[2]:[1],low));
+  cards.forEach((c,i)=>mk(c,i%3?[2]:[1],low));
   return true};
 
  // each speck is a flat colour or a two-colour gradient averaged from a small spot inside the cover's subject
