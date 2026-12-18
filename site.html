@@ -106,6 +106,13 @@ main>.view{flex:none}
 .cap .y{color:var(--mute);font-size:9px;margin-left:7px}
 @media(max-width:700px){.idx{grid-template-columns:1fr;row-gap:36px;padding-top:24px}.card{grid-column:1!important;margin-top:0!important}.card:nth-child(even){width:78%;justify-self:end}.card[style*="--mw"]{width:var(--mw)}.card{margin-left:0!important;margin-right:0!important;translate:none!important}.card[href="#obsubject-plant"]{order:1;width:auto;justify-self:stretch}.card[href="#spy-garbage"]{width:78%;justify-self:end}}
 </style>
+<style>
+/* project page: drifting 16:9 specks cut from each work's cover; a click opens that work */
+.pxl{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.pxl .px{position:absolute;left:0;top:0;width:30px;height:17px;pointer-events:auto;cursor:pointer;background-repeat:no-repeat;will-change:transform;transition:box-shadow .2s}
+.pxl .px:hover{box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+@media(max-width:700px){.pxl .px{width:24px;height:13.5px}}
+</style>
 <section class="view" id="v-project" hidden>
   <div class="idx" id="idx"></div>
 </section>
@@ -749,6 +756,29 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!
 // about: links beside the name start where the school names below start
 (()=>{const al=()=>{const z=document.querySelector('#v-about .nm .nmz'),td=[...document.querySelectorAll('#v-about td[colspan]')][0];if(!z||!td||!td.offsetParent)return;z.style.width='';z.style.width=(td.getBoundingClientRect().left-z.getBoundingClientRect().left)+'px'};
 addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30));setTimeout(al,60);if(document.fonts)document.fonts.ready.then(al)})();
+</script>
+<script>
+(()=>{const idx=document.getElementById('idx');if(!idx)return;let layer=null,P=[],last=0;
+ const build=()=>{const cards=[...idx.querySelectorAll('a.card')];if(!cards.length)return false;
+  layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);
+  const W=idx.clientWidth,H=idx.clientHeight;
+  cards.forEach(c=>{const im=c.querySelector('img');if(!im)return;const t=(c.querySelector('figcaption')||c).textContent.trim().split('\n')[0];
+   for(let k=0;k<2;k++){const a=document.createElement('a');a.className='px';a.href=c.getAttribute('href');a.setAttribute('aria-label',t);a.title=t;layer.appendChild(a);
+    const p={el:a,im,x:Math.random()*(W-30),y:Math.random()*(H-17),vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(p)}});
+  return true};
+ const crop=p=>{const im=p.im,src=im.currentSrc||im.src;if(!src||!im.naturalWidth)return;const r=im.naturalHeight/im.naturalWidth,S=420+Math.random()*520,w=p.el.offsetWidth,h=p.el.offsetHeight;
+  let bx=Math.random()*(S-w),by=Math.random()*(S*r-h);
+  try{const cv=document.createElement('canvas');cv.width=Math.round(S/4);cv.height=Math.round(S*r/4);const g=cv.getContext('2d');g.drawImage(im,0,0,cv.width,cv.height);let best=-1;
+   for(let n=0;n<16;n++){const x=Math.random()*(S-w),y=Math.random()*(S*r-h);const d=g.getImageData(Math.floor(x/4),Math.floor(y/4),Math.max(2,Math.round(w/4)),Math.max(2,Math.round(h/4))).data;let m=0,q=0,c=0;
+    for(let i=0;i<d.length;i+=4){const v=(d[i]*3+d[i+1]*4+d[i+2])/8;m+=v;q+=v*v;c++}m/=c;const sd=Math.sqrt(Math.max(0,q/c-m*m));if(sd>best){best=sd;bx=x;by=y}}}catch(e){}
+  p.el.style.backgroundImage=`url("${src}")`;p.el.style.backgroundSize=S+'px '+(S*r)+'px';p.el.style.backgroundPosition=`${-bx}px ${-by}px`;p.set=true};
+ const step=t=>{requestAnimationFrame(step);if(!idx.offsetParent){last=t;return}
+  if(!layer){if(!build())return}const dt=Math.min(.05,(t-(last||t))/1000);last=t;const W=idx.clientWidth,H=idx.clientHeight;
+  P.forEach(p=>{if(!p.set)crop(p);const w=p.el.offsetWidth,h=p.el.offsetHeight;p.ph+=dt*p.sp;
+   p.x+=(p.vx+Math.cos(p.ph)*6)*dt;p.y+=(p.vy+Math.sin(p.ph*1.3)*5)*dt;
+   if(p.x<0){p.x=0;p.vx=Math.abs(p.vx)}if(p.x>W-w){p.x=W-w;p.vx=-Math.abs(p.vx)}if(p.y<0){p.y=0;p.vy=Math.abs(p.vy)}if(p.y>H-h){p.y=H-h;p.vy=-Math.abs(p.vy)}
+   p.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`})};
+ requestAnimationFrame(step)})();
 </script>
 </body>
 </html>
