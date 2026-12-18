@@ -756,7 +756,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!
 (()=>{const al=()=>{const z=document.querySelector('#v-about .nm .nmz'),td=[...document.querySelectorAll('#v-about td')].find(t=>t.textContent.trim()==='在學');if(!z||!td||!td.offsetParent)return;const n=z.parentElement,k=n.querySelector('.lks');if(!k)return;
   const nl=n.getBoundingClientRect().left,lw=k.getBoundingClientRect().width,right=document.documentElement.clientWidth-18;
   let x=td.getBoundingClientRect().left;if(x+lw>right)x=right-lw; // phones: stay inside the screen
-  k.style.left=(x-nl)+'px'};
+  k.style.left=(x-nl)+'px';
+  // line up with the bio below: Instagram on its first line, Email on its second
+  const bio=n.nextElementSibling;if(bio){const cs=getComputedStyle(bio),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.7;
+   k.style.gap='0px';k.querySelectorAll('.ig').forEach(e=>{e.style.lineHeight=lh+'px';e.style.display='block'});
+   k.style.top=(bio.getBoundingClientRect().top+parseFloat(cs.paddingTop||0)-n.getBoundingClientRect().top)+'px'}};
 addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30));setTimeout(al,60);if(document.fonts)document.fonts.ready.then(al)})();
 </script>
 <script>
