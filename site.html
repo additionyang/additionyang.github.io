@@ -754,7 +754,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!
 <script>
 // about: links beside the name start where 「在學」 below starts
 (()=>{const al=()=>{const z=document.querySelector('#v-about .nm .nmz'),td=[...document.querySelectorAll('#v-about td')].find(t=>t.textContent.trim()==='在學');if(!z||!td||!td.offsetParent)return;const n=z.parentElement;z.style.width='';
-  const L=[...n.querySelectorAll('.ig')],lw=L.reduce((a,e,i)=>a+e.getBoundingClientRect().width+(i?14:0),0),nl=z.getBoundingClientRect().left,right=Math.max(n.getBoundingClientRect().right,td.closest('table').getBoundingClientRect().right);
+  const L=[...n.querySelectorAll('.ig')],lw=L.reduce((a,e,i)=>a+e.getBoundingClientRect().width+(i?14:0),0),nl=z.getBoundingClientRect().left,right=document.documentElement.clientWidth-18;
   let x=td.getBoundingClientRect().left;if(x+lw>right)x=right-lw; // phones: keep the links on the name's line, flush right
   z.style.width=Math.max(z.scrollWidth+12,x-nl)+'px'};
 addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30));setTimeout(al,60);if(document.fonts)document.fonts.ready.then(al)})();
