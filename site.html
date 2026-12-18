@@ -109,9 +109,8 @@ main>.view{flex:none}
 <style>
 /* project page: drifting 16:9 specks cut from each work's cover; a click opens that work */
 .pxl{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.pxl .px{position:absolute;left:0;top:0;width:30px;height:17px;pointer-events:auto;cursor:pointer;background-repeat:no-repeat;will-change:transform;transition:box-shadow .2s}
+.pxl .px{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background-repeat:no-repeat;will-change:transform;transition:box-shadow .2s}
 .pxl .px:hover{box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-@media(max-width:700px){.pxl .px{width:24px;height:13.5px}}
 </style>
 <section class="view" id="v-project" hidden>
   <div class="idx" id="idx"></div>
@@ -758,25 +757,36 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!
 addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30));setTimeout(al,60);if(document.fonts)document.fonts.ready.then(al)})();
 </script>
 <script>
-(()=>{const idx=document.getElementById('idx');if(!idx)return;let layer=null,P=[],last=0;
+// project page: drifting 16:9 specks cut from the subject of each work's cover; they keep clear of the works; a click opens that work
+(()=>{const idx=document.getElementById('idx');if(!idx)return;let layer=null,P=[],R=[],last=0,rt=0;
+ // where each cover's subject sits (fractions of the image: x0,y0,x1,y1)
+ const F={'#final':[[.43,.4,.57,.66]],'#ingredient-reader':[[.5,.34,.61,.52]],'#recurring-issue':[[.02,.0,.98,.14],[.1,.3,.6,.7]],
+  '#grapefruit':[[.73,.49,.91,.6]],'#inside-outside':[[.02,.03,.45,.33],[.62,.22,.93,.58]],'#obsubject-plant':[[.3,.1,.7,.42]],'#spy-garbage':[[.69,.2,.9,.58],[.0,.45,.55,.95]]};
+ const rects=()=>{const b=idx.getBoundingClientRect();R=[...idx.querySelectorAll('a.card')].map(c=>{const r=c.getBoundingClientRect();return[r.left-b.left-8,r.top-b.top-8,r.right-b.left+8,r.bottom-b.top+8]})};
+ const hit=(x,y,w,h)=>R.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
  const build=()=>{const cards=[...idx.querySelectorAll('a.card')];if(!cards.length)return false;
-  layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);
-  const W=idx.clientWidth,H=idx.clientHeight;
-  cards.forEach(c=>{const im=c.querySelector('img');if(!im)return;const t=(c.querySelector('figcaption')||c).textContent.trim().split('\n')[0];
-   for(let k=0;k<2;k++){const a=document.createElement('a');a.className='px';a.href=c.getAttribute('href');a.setAttribute('aria-label',t);a.title=t;layer.appendChild(a);
-    const p={el:a,im,x:Math.random()*(W-30),y:Math.random()*(H-17),vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(p)}});
+  layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);rects();
+  const W=idx.clientWidth,H=idx.clientHeight,small=innerWidth<=700;
+  cards.forEach(c=>{const im=c.querySelector('img');if(!im)return;const href=c.getAttribute('href'),t=(c.querySelector('figcaption')||c).textContent.trim();
+   for(let k=0;k<2;k++){const w=Math.round((small?12:14)+Math.random()*((small?34:50)-(small?12:14))),h=w*9/16;
+    const a=document.createElement('a');a.className='px';a.href=href;a.title=t;a.setAttribute('aria-label',t);a.style.width=w+'px';a.style.height=h+'px';layer.appendChild(a);
+    let x,y,n=0;do{x=Math.random()*(W-w);y=Math.random()*(H-h)}while(hit(x,y,w,h)&&++n<200);
+    P.push({el:a,im,href,w,h,x,y,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false})}});
   return true};
- const crop=p=>{const im=p.im,src=im.currentSrc||im.src;if(!src||!im.naturalWidth)return;const r=im.naturalHeight/im.naturalWidth,S=420+Math.random()*520,w=p.el.offsetWidth,h=p.el.offsetHeight;
-  let bx=Math.random()*(S-w),by=Math.random()*(S*r-h);
-  try{const cv=document.createElement('canvas');cv.width=Math.round(S/4);cv.height=Math.round(S*r/4);const g=cv.getContext('2d');g.drawImage(im,0,0,cv.width,cv.height);let best=-1;
-   for(let n=0;n<16;n++){const x=Math.random()*(S-w),y=Math.random()*(S*r-h);const d=g.getImageData(Math.floor(x/4),Math.floor(y/4),Math.max(2,Math.round(w/4)),Math.max(2,Math.round(h/4))).data;let m=0,q=0,c=0;
-    for(let i=0;i<d.length;i+=4){const v=(d[i]*3+d[i+1]*4+d[i+2])/8;m+=v;q+=v*v;c++}m/=c;const sd=Math.sqrt(Math.max(0,q/c-m*m));if(sd>best){best=sd;bx=x;by=y}}}catch(e){}
+ const crop=p=>{const im=p.im,src=im.currentSrc||im.src;if(!src||!im.naturalWidth)return;const r=im.naturalHeight/im.naturalWidth;
+  const boxes=F[p.href]||[[0,0,1,1]],b=boxes[Math.floor(Math.random()*boxes.length)];
+  // scale so the subject box is a few times wider than the speck, then pick a spot inside it
+  const S=Math.max(p.w/((b[2]-b[0])*.9),p.w*(1.6+Math.random()*2.2)/(b[2]-b[0]));
+  const bx=S*b[0]+Math.random()*Math.max(0,S*(b[2]-b[0])-p.w),by=S*r*b[1]+Math.random()*Math.max(0,S*r*(b[3]-b[1])-p.h);
   p.el.style.backgroundImage=`url("${src}")`;p.el.style.backgroundSize=S+'px '+(S*r)+'px';p.el.style.backgroundPosition=`${-bx}px ${-by}px`;p.set=true};
+ addEventListener('resize',()=>{if(layer)rects()});
  const step=t=>{requestAnimationFrame(step);if(!idx.offsetParent){last=t;return}
-  if(!layer){if(!build())return}const dt=Math.min(.05,(t-(last||t))/1000);last=t;const W=idx.clientWidth,H=idx.clientHeight;
-  P.forEach(p=>{if(!p.set)crop(p);const w=p.el.offsetWidth,h=p.el.offsetHeight;p.ph+=dt*p.sp;
-   p.x+=(p.vx+Math.cos(p.ph)*6)*dt;p.y+=(p.vy+Math.sin(p.ph*1.3)*5)*dt;
-   if(p.x<0){p.x=0;p.vx=Math.abs(p.vx)}if(p.x>W-w){p.x=W-w;p.vx=-Math.abs(p.vx)}if(p.y<0){p.y=0;p.vy=Math.abs(p.vy)}if(p.y>H-h){p.y=H-h;p.vy=-Math.abs(p.vy)}
+  if(!layer){if(!build())return}if(t-rt>1000){rects();rt=t}
+  const dt=Math.min(.05,(t-(last||t))/1000);last=t;const W=idx.clientWidth,H=idx.clientHeight;
+  P.forEach(p=>{if(!p.set)crop(p);p.ph+=dt*p.sp;
+   const dx=(p.vx+Math.cos(p.ph)*6)*dt,dy=(p.vy+Math.sin(p.ph*1.3)*5)*dt;
+   if(hit(p.x+dx,p.y,p.w,p.h)||p.x+dx<0||p.x+dx>W-p.w)p.vx=-p.vx;else p.x+=dx;
+   if(hit(p.x,p.y+dy,p.w,p.h)||p.y+dy<0||p.y+dy>H-p.h)p.vy=-p.vy;else p.y+=dy;
    p.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`})};
  requestAnimationFrame(step)})();
 </script>
