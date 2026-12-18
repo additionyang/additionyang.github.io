@@ -91,7 +91,7 @@ main>.view{flex:none}
 
 <style>
 #dzidx{padding-top:94px}@media(max-width:700px){#dzidx{padding-top:24px}}
-.idx{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;row-gap:56px;padding-top:70px;padding-bottom:140px}
+.idx{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;row-gap:56px;padding-top:70px;padding-bottom:90px}
 .card{text-decoration:none;display:block;grid-column:var(--c);margin-top:var(--y,0);margin-left:var(--ml,0);margin-right:var(--mr,0)}
 .card .m{position:relative;overflow:hidden}
 .card .m>img:first-child{width:100%;height:100%;object-fit:cover}
@@ -104,7 +104,7 @@ main>.view{flex:none}
 .cap .en{margin-left:6px}
 .cap .en.br{margin-left:0}
 .cap .y{color:var(--mute);font-size:9px;margin-left:7px}
-@media(max-width:700px){.idx{grid-template-columns:1fr;row-gap:36px;padding-top:24px;padding-bottom:56px}.card{grid-column:1!important;margin-top:0!important}.card:nth-child(even){width:78%;justify-self:end}.card[style*="--mw"]{width:var(--mw)}.card{margin-left:0!important;margin-right:0!important;translate:none!important}.card[href="#obsubject-plant"]{order:1;width:auto;justify-self:stretch}.card[href="#spy-garbage"]{width:78%;justify-self:end}.card:not([href="#grapefruit"]){width:100%!important;justify-self:stretch!important}.pxl{display:none}}
+@media(max-width:700px){.idx{grid-template-columns:1fr;row-gap:36px;padding-top:24px}.card{grid-column:1!important;margin-top:0!important}.card:nth-child(even){width:78%;justify-self:end}.card[style*="--mw"]{width:var(--mw)}.card{margin-left:0!important;margin-right:0!important;translate:none!important}.card[href="#obsubject-plant"]{order:1;width:auto;justify-self:stretch}.card[href="#spy-garbage"]{width:78%;justify-self:end}.card:not([href="#grapefruit"]){width:100%!important;justify-self:stretch!important}.pxl{display:none}}
 </style>
 <style>
 /* project page: drifting 16:9 specks cut from each work's cover; a click opens that work */
@@ -771,23 +771,28 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
  // where each cover's subject sits (fractions of the image: x0,y0,x1,y1)
  const F={'#final':[[.43,.4,.57,.66]],'#ingredient-reader':[[.5,.34,.61,.52]],'#recurring-issue':[[.25,.08,.75,.32],[.25,.42,.8,.72]],
   '#grapefruit':[[.73,.49,.91,.6]],'#inside-outside':[[.02,.03,.45,.33],[.62,.22,.93,.58]],'#obsubject-plant':[[.3,.1,.7,.42]],'#spy-garbage':[[.69,.2,.9,.58],[.0,.45,.55,.95]]};
- const rects=()=>{const b=idx.getBoundingClientRect();R=[...idx.querySelectorAll('a.card:not([href="#recurring-issue"])')].map(c=>{const r=c.getBoundingClientRect();return[r.left-b.left-8,r.top-b.top-8,r.right-b.left+8,r.bottom-b.top+8]})};
+ const rects=()=>{const b=idx.getBoundingClientRect();R=[...idx.querySelectorAll('a.card:not([href="#recurring-issue"])')].map(c=>{const r=(()=>{let L=1e9,T=1e9,Rr=-1e9,B=-1e9;[...c.querySelectorAll('img,video,figcaption')].forEach(e=>{const q=e.getBoundingClientRect();if(!q.width)return;L=Math.min(L,q.left);T=Math.min(T,q.top);Rr=Math.max(Rr,q.right);B=Math.max(B,q.bottom)});return L<1e9?{left:L,top:T,right:Rr,bottom:B}:c.getBoundingClientRect()})();return[r.left-b.left-8,r.top-b.top-8,r.right-b.left+8,r.bottom-b.top+8]})};
  const AVOID=true; // specks keep clear of the works, except 觀後感, which they may drift across
  const hit=(x,y,w,h)=>AVOID&&R.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
  const build=()=>{const cards=[...idx.querySelectorAll('a.card')];if(!cards.length)return false;
   layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);rects();
   const W=idx.clientWidth,H=idx.clientHeight,small=innerWidth<=700;
   let big=0;
-  cards.forEach(c=>{const im=c.querySelector('img');if(!im)return;const href=c.getAttribute('href'),t=(c.querySelector('figcaption')||c).textContent.trim();
+  // the open stretch under the last works: where the lowest card ends, to the bottom
+  const low=(()=>{const bs=R.map(r=>r[3]).sort((a,b)=>b-a);return Math.min(bs[1]||H*.8,H-40)})(); // below the second-lowest work (under 間諜垃圾)
+  const mk=(c,K,zone)=>{const im=c.querySelector('img');if(!im)return;const href=c.getAttribute('href'),t=(c.querySelector('figcaption')||c).textContent.trim();
    const bigOk=['#final','#recurring-issue','#inside-outside','#spy-garbage','#grapefruit'].includes(href); // the large ones are never the red or green works
-   for(let k=0;k<3;k++){let w=k>=2?Math.round(10+Math.random()*6):Math.round(14+Math.pow(Math.random(),3)*26);if(w>=31){if(big>=1||!bigOk)w=Math.round(14+Math.random()*14);else big++}const h=w*9/16;
+   for(let k of K){let w=k>=2?Math.round(10+Math.random()*6):Math.round(14+Math.pow(Math.random(),3)*26);if(w>=31){if(big>=1||!bigOk)w=Math.round(14+Math.random()*14);else big++}const h=w*9/16;
     const a=document.createElement('a');a.className='px';a.href=href;a.title=t;a.setAttribute('aria-label',t);a.style.width=w+'px';a.style.height=h+'px';layer.appendChild(a);
     // start in the roomiest gaps (the wide open area beside the works), and drift around there
-    let x=0,y=0,best=-1;const tries=AVOID?(Math.random()<.6?40:1):12;for(let n=0,ok=0;n<200&&ok<tries;n++){const cx=Math.random()*(W-w),cy=Math.random()*(H-h);if(hit(cx,cy,w,h))continue;ok++;
+    let x=0,y=0,best=-1;const tries=zone?30:AVOID?(Math.random()<.6?40:1):12;for(let n=0,ok=0;n<400&&ok<tries;n++){const cx=Math.random()*(W-w),cy=zone?zone+Math.random()*Math.max(1,H-h-zone):Math.random()*(H-h);if(hit(cx,cy,w,h))continue;ok++;
      const m=Math.min(...R.map(r=>Math.hypot(Math.max(r[0]-(cx+w),cx-r[2],0),Math.max(r[1]-(cy+h),cy-r[3],0))),cx+80,W-cx-w+80);
-     const sd=P.length?Math.min(...P.map(o=>Math.hypot(o.hx-cx,o.hy-cy))):1e4;const sc=AVOID?Math.min(m,sd*.9):sd; // room, but not on top of another speck
+     const sd=P.length?Math.min(...P.map(o=>Math.hypot(o.hx-cx,o.hy-cy))):1e4;const sc=zone?sd:AVOID?Math.min(m,sd*.9):sd; // room, but not on top of another speck
      if(sc>best){best=sc;x=cx;y=cy}}
-    const q={el:a,im,href,w,h,x,y,hx:x,hy:y,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(q);a.addEventListener('pointerenter',()=>q.hold=1);a.addEventListener('pointerleave',()=>q.hold=0)}});
+    const q={el:a,im,href,w,h,x,y,hx:x,hy:y,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(q);a.addEventListener('pointerenter',()=>q.hold=1);a.addEventListener('pointerleave',()=>q.hold=0)}};
+  cards.forEach(c=>mk(c,[0,1,2]));
+  // a few more for the empty stretch at the bottom
+  cards.forEach((c,i)=>mk(c,i%2?[2]:[1],low));
   return true};
 
  // each speck is a flat colour or a two-colour gradient averaged from a small spot inside the cover's subject
