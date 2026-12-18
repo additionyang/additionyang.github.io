@@ -772,19 +772,20 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
  const F={'#final':[[.43,.4,.57,.66]],'#ingredient-reader':[[.5,.34,.61,.52]],'#recurring-issue':[[.25,.08,.75,.32],[.25,.42,.8,.72]],
   '#grapefruit':[[.73,.49,.91,.6]],'#inside-outside':[[.02,.03,.45,.33],[.62,.22,.93,.58]],'#obsubject-plant':[[.3,.1,.7,.42]],'#spy-garbage':[[.69,.2,.9,.58],[.0,.45,.55,.95]]};
  const rects=()=>{const b=idx.getBoundingClientRect();R=[...idx.querySelectorAll('a.card')].map(c=>{const r=c.getBoundingClientRect();return[r.left-b.left-8,r.top-b.top-8,r.right-b.left+8,r.bottom-b.top+8]})};
- const hit=(x,y,w,h)=>R.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
+ const AVOID=false; // true: specks keep clear of the works
+ const hit=(x,y,w,h)=>AVOID&&R.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
  const build=()=>{const cards=[...idx.querySelectorAll('a.card')];if(!cards.length)return false;
   layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);rects();
   const W=idx.clientWidth,H=idx.clientHeight,small=innerWidth<=700;
   let big=0;
   cards.forEach(c=>{const im=c.querySelector('img');if(!im)return;const href=c.getAttribute('href'),t=(c.querySelector('figcaption')||c).textContent.trim();
    const bigOk=['#final','#recurring-issue','#inside-outside','#spy-garbage','#grapefruit'].includes(href); // the large ones are never the red or green works
-   for(let k=0;k<3;k++){let w=k>=2?Math.round(10+Math.random()*6):Math.round(14+Math.pow(Math.random(),3)*26);if(w>=31){if(big>=2||!bigOk)w=Math.round(14+Math.random()*14);else big++}const h=w*9/16;
+   for(let k=0;k<3;k++){let w=k>=2?Math.round(10+Math.random()*6):Math.round(14+Math.pow(Math.random(),3)*26);if(w>=31){if(big>=1||!bigOk)w=Math.round(14+Math.random()*14);else big++}const h=w*9/16;
     const a=document.createElement('a');a.className='px';a.href=href;a.title=t;a.setAttribute('aria-label',t);a.style.width=w+'px';a.style.height=h+'px';layer.appendChild(a);
     // start in the roomiest gaps (the wide open area beside the works), and drift around there
-    let x=0,y=0,best=-1;const tries=Math.random()<.6?40:1;for(let n=0,ok=0;n<200&&ok<tries;n++){const cx=Math.random()*(W-w),cy=Math.random()*(H-h);if(hit(cx,cy,w,h))continue;ok++;
+    let x=0,y=0,best=-1;const tries=AVOID?(Math.random()<.6?40:1):12;for(let n=0,ok=0;n<200&&ok<tries;n++){const cx=Math.random()*(W-w),cy=Math.random()*(H-h);if(hit(cx,cy,w,h))continue;ok++;
      const m=Math.min(...R.map(r=>Math.hypot(Math.max(r[0]-(cx+w),cx-r[2],0),Math.max(r[1]-(cy+h),cy-r[3],0))),cx+80,W-cx-w+80);
-     const sd=P.length?Math.min(...P.map(o=>Math.hypot(o.hx-cx,o.hy-cy))):1e4;const sc=Math.min(m,sd*.9); // room, but not on top of another speck
+     const sd=P.length?Math.min(...P.map(o=>Math.hypot(o.hx-cx,o.hy-cy))):1e4;const sc=AVOID?Math.min(m,sd*.9):sd; // room, but not on top of another speck
      if(sc>best){best=sc;x=cx;y=cy}}
     const q={el:a,im,href,w,h,x,y,hx:x,hy:y,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(q);a.addEventListener('pointerenter',()=>q.hold=1);a.addEventListener('pointerleave',()=>q.hold=0)}});
   return true};
