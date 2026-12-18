@@ -745,5 +745,10 @@ logo.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')paused=true}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!paused){fi=(fi+1)%F.length;apply()}},120);
 }
 </script>
+<script>
+// about: links beside the name start where the school names below start
+(()=>{const al=()=>{const z=document.querySelector('#v-about .nm .nmz'),td=[...document.querySelectorAll('#v-about td[colspan]')][0];if(!z||!td||!td.offsetParent)return;z.style.width='';z.style.width=(td.getBoundingClientRect().left-z.getBoundingClientRect().left)+'px'};
+addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30));setTimeout(al,60);if(document.fonts)document.fonts.ready.then(al)})();
+</script>
 </body>
 </html>
