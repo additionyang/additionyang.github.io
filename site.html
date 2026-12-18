@@ -108,7 +108,7 @@ main>.view{flex:none}
 </style>
 <style>
 /* project page: drifting 16:9 specks cut from each work's cover; a click opens that work */
-.pxl{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.pxl{position:absolute;inset:0 0 -70px 0;pointer-events:none;z-index:3;overflow:hidden}
 .pxl .px{position:absolute;left:0;top:0;opacity:0;pointer-events:auto;cursor:pointer;background-repeat:no-repeat;will-change:transform;transition:box-shadow .2s}
 .pxl .px:hover{box-shadow:0 0 0 1px rgba(0,0,0,.25)}.pxl .px::after{content:'';position:absolute;inset:-10px}
 </style>
@@ -776,10 +776,10 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
  const hit=(x,y,w,h)=>AVOID&&R.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
  const build=()=>{const cards=[...idx.querySelectorAll('a.card')];if(!cards.length)return false;
   layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);rects();
-  const W=idx.clientWidth,H=idx.clientHeight,small=innerWidth<=700;
+  const W=idx.clientWidth,H=idx.clientHeight+70,small=innerWidth<=700; // the layer reaches 70px below the works, down toward the footer
   let big=0,zbig=0;
   // the open stretch under the last works: where the lowest card ends, to the bottom
-  const low=(()=>{const bs=R.map(r=>r[3]).sort((a,b)=>b-a);return Math.min(bs[1]||H*.8,H-40)})(); // below the second-lowest work (under 間諜垃圾)
+  const low=(()=>{const bs=R.map(r=>r[3]).sort((a,b)=>b-a);return Math.min(bs[1]||H*.8,H-110)})(); // below the second-lowest work (under 間諜垃圾)
   const mk=(c,K,zone)=>{const im=c.querySelector('img');if(!im)return;const href=c.getAttribute('href'),t=(c.querySelector('figcaption')||c).textContent.trim();
    const bigOk=['#final','#recurring-issue','#inside-outside','#spy-garbage','#grapefruit'].includes(href); // the large ones are never the red or green works
    for(let k of K){let w=k>=2?Math.round(10+Math.random()*6):Math.round(14+Math.pow(Math.random(),3)*26);if(w>=31){if(big>=1||!bigOk)w=Math.round(14+Math.random()*14);else big++}
@@ -811,11 +811,11 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
  addEventListener('resize',()=>{if(layer)rects()});
  // stir with the cursor, as on the writing page: specks near the pointer are pushed along its motion
  let mx=-1e4,my=-1e4,mvx=0,mvy=0,mt=0;
- if(matchMedia('(hover:hover) and (pointer:fine)').matches)idx.addEventListener('pointermove',e=>{const b=idx.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,n=performance.now(),d=Math.max(8,n-mt);
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',e=>{const b=idx.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,n=performance.now(),d=Math.max(8,n-mt);
   if(mt){mvx=(x-mx)/d*1000;mvy=(y-my)/d*1000}mx=x;my=y;mt=n});
  const step=t=>{requestAnimationFrame(step);if(!idx.offsetParent||innerWidth<=700){last=t;return}
   if(!layer){if(!build())return}if(t-rt>1000){rects();rt=t}
-  const dt=Math.min(.05,(t-(last||t))/1000);last=t;const W=idx.clientWidth,H=idx.clientHeight;
+  const dt=Math.min(.05,(t-(last||t))/1000);last=t;const W=idx.clientWidth,H=idx.clientHeight+70;
   P.forEach(p=>{if(!p.set)crop(p);if(p.hold){p.kx=p.ky=0;return}p.ph+=dt*p.sp;
    p.kx=(p.kx||0);p.ky=(p.ky||0);{const ex=p.x+p.w/2-mx,ey=p.y+p.h/2-my,dd=Math.hypot(ex,ey);if(dd<90&&performance.now()-mt<120){const f=(1-dd/90);p.kx+=(mvx*.5+ex/(dd||1)*60)*f*dt*6;p.ky+=(mvy*.5+ey/(dd||1)*60)*f*dt*6}}
    const sp=Math.hypot(p.kx,p.ky);if(sp>600){p.kx*=600/sp;p.ky*=600/sp}p.kx*=Math.pow(.25,dt);p.ky*=Math.pow(.25,dt);
