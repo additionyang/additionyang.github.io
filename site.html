@@ -104,7 +104,7 @@ main>.view{flex:none}
 .cap .en{margin-left:6px}
 .cap .en.br{margin-left:0}
 .cap .y{color:var(--mute);font-size:9px;margin-left:7px}
-@media(max-width:700px){.idx{grid-template-columns:1fr;row-gap:36px;padding-top:24px}.card{grid-column:1!important;margin-top:0!important}.card:nth-child(even){width:78%;justify-self:end}.card[style*="--mw"]{width:var(--mw)}.card{margin-left:0!important;margin-right:0!important;translate:none!important}.card[href="#obsubject-plant"]{order:1;width:auto;justify-self:stretch}.card[href="#spy-garbage"]{width:78%;justify-self:end}}
+@media(max-width:700px){.idx{grid-template-columns:1fr;row-gap:36px;padding-top:24px}.card{grid-column:1!important;margin-top:0!important}.card:nth-child(even){width:78%;justify-self:end}.card[style*="--mw"]{width:var(--mw)}.card{margin-left:0!important;margin-right:0!important;translate:none!important}.card[href="#obsubject-plant"]{order:1;width:auto;justify-self:stretch}.card[href="#spy-garbage"]{width:78%;justify-self:end}.card:not([href="#grapefruit"]){width:100%!important;justify-self:stretch!important}.pxl{display:none}}
 </style>
 <style>
 /* project page: drifting 16:9 specks cut from each work's cover; a click opens that work */
@@ -768,7 +768,7 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
   layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);rects();
   const W=idx.clientWidth,H=idx.clientHeight,small=innerWidth<=700;
   cards.forEach(c=>{const im=c.querySelector('img');if(!im)return;const href=c.getAttribute('href'),t=(c.querySelector('figcaption')||c).textContent.trim();
-   for(let k=0;k<2;k++){const w=Math.round((small?12:14)+Math.random()*((small?34:50)-(small?12:14))),h=w*9/16;
+   for(let k=0;k<2;k++){const w=Math.round(14+Math.pow(Math.random(),2.4)*36),h=w*9/16;
     const a=document.createElement('a');a.className='px';a.href=href;a.title=t;a.setAttribute('aria-label',t);a.style.width=w+'px';a.style.height=h+'px';layer.appendChild(a);
     let x,y,n=0;do{x=Math.random()*(W-w);y=Math.random()*(H-h)}while(hit(x,y,w,h)&&++n<200);
     P.push({el:a,im,href,w,h,x,y,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false})}});
@@ -790,7 +790,7 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
  let mx=-1e4,my=-1e4,mvx=0,mvy=0,mt=0;
  if(matchMedia('(hover:hover) and (pointer:fine)').matches)idx.addEventListener('pointermove',e=>{const b=idx.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,n=performance.now(),d=Math.max(8,n-mt);
   if(mt){mvx=(x-mx)/d*1000;mvy=(y-my)/d*1000}mx=x;my=y;mt=n});
- const step=t=>{requestAnimationFrame(step);if(!idx.offsetParent){last=t;return}
+ const step=t=>{requestAnimationFrame(step);if(!idx.offsetParent||innerWidth<=700){last=t;return}
   if(!layer){if(!build())return}if(t-rt>1000){rects();rt=t}
   const dt=Math.min(.05,(t-(last||t))/1000);last=t;const W=idx.clientWidth,H=idx.clientHeight;
   P.forEach(p=>{if(!p.set)crop(p);p.ph+=dt*p.sp;
