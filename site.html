@@ -769,7 +769,8 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
   const W=idx.clientWidth,H=idx.clientHeight,small=innerWidth<=700;
   let big=0;
   cards.forEach(c=>{const im=c.querySelector('img');if(!im)return;const href=c.getAttribute('href'),t=(c.querySelector('figcaption')||c).textContent.trim();
-   for(let k=0;k<4;k++){let w=k>=2?Math.round(10+Math.random()*6):Math.round(14+Math.pow(Math.random(),3)*36);if(w>=38){if(big>=2)w=Math.round(14+Math.random()*20);else big++}const h=w*9/16;
+   const bigOk=['#final','#recurring-issue','#inside-outside','#spy-garbage'].includes(href); // the large ones are never the red or green works
+   for(let k=0;k<3;k++){let w=k>=2?Math.round(10+Math.random()*6):Math.round(14+Math.pow(Math.random(),3)*36);if(w>=38){if(big>=2||!bigOk)w=Math.round(14+Math.random()*20);else big++}const h=w*9/16;
     const a=document.createElement('a');a.className='px';a.href=href;a.title=t;a.setAttribute('aria-label',t);a.style.width=w+'px';a.style.height=h+'px';layer.appendChild(a);
     let x,y,n=0;do{x=Math.random()*(W-w);y=Math.random()*(H-h)}while(hit(x,y,w,h)&&++n<200);
     const q={el:a,im,href,w,h,x,y,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(q);a.addEventListener('pointerenter',()=>q.hold=1);a.addEventListener('pointerleave',()=>q.hold=0)}});
