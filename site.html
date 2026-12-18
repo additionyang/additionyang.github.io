@@ -771,8 +771,8 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
  // where each cover's subject sits (fractions of the image: x0,y0,x1,y1)
  const F={'#final':[[.43,.4,.57,.66]],'#ingredient-reader':[[.5,.34,.61,.52]],'#recurring-issue':[[.25,.08,.75,.32],[.25,.42,.8,.72]],
   '#grapefruit':[[.73,.49,.91,.6]],'#inside-outside':[[.02,.03,.45,.33],[.62,.22,.93,.58]],'#obsubject-plant':[[.3,.1,.7,.42]],'#spy-garbage':[[.69,.2,.9,.58],[.0,.45,.55,.95]]};
- const rects=()=>{const b=idx.getBoundingClientRect();R=[...idx.querySelectorAll('a.card')].map(c=>{const r=c.getBoundingClientRect();return[r.left-b.left-8,r.top-b.top-8,r.right-b.left+8,r.bottom-b.top+8]})};
- const AVOID=false; // true: specks keep clear of the works
+ const rects=()=>{const b=idx.getBoundingClientRect();R=[...idx.querySelectorAll('a.card:not([href="#recurring-issue"])')].map(c=>{const r=c.getBoundingClientRect();return[r.left-b.left-8,r.top-b.top-8,r.right-b.left+8,r.bottom-b.top+8]})};
+ const AVOID=true; // specks keep clear of the works, except 觀後感, which they may drift across
  const hit=(x,y,w,h)=>AVOID&&R.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
  const build=()=>{const cards=[...idx.querySelectorAll('a.card')];if(!cards.length)return false;
   layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);rects();
