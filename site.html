@@ -771,9 +771,10 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
  // where each cover's subject sits (fractions of the image: x0,y0,x1,y1)
  const F={'#final':[[.43,.4,.57,.66]],'#ingredient-reader':[[.5,.34,.61,.52]],'#recurring-issue':[[.25,.08,.75,.32],[.25,.42,.8,.72]],
   '#grapefruit':[[.73,.49,.91,.6]],'#inside-outside':[[.02,.03,.45,.33],[.62,.22,.93,.58]],'#obsubject-plant':[[.3,.1,.7,.42]],'#spy-garbage':[[.69,.2,.9,.58],[.0,.45,.55,.95]]};
- const rects=()=>{const b=idx.getBoundingClientRect();R=[...idx.querySelectorAll('a.card:not([href="#recurring-issue"])')].map(c=>{const r=(()=>{let L=1e9,T=1e9,Rr=-1e9,B=-1e9;[...c.querySelectorAll('img,video,figcaption')].forEach(e=>{const q=e.getBoundingClientRect();if(!q.width)return;L=Math.min(L,q.left);T=Math.min(T,q.top);Rr=Math.max(Rr,q.right);B=Math.max(B,q.bottom)});return L<1e9?{left:L,top:T,right:Rr,bottom:B}:c.getBoundingClientRect()})();return[r.left-b.left-8,r.top-b.top-8,r.right-b.left+8,r.bottom-b.top+8]})};
- const AVOID=true; // specks keep clear of the works, except 觀後感, which they may drift across
- const hit=(x,y,w,h)=>AVOID&&R.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
+ const rects=()=>{const b=idx.getBoundingClientRect();R=[...idx.querySelectorAll('a.card')].map(c=>{const r=(()=>{let L=1e9,T=1e9,Rr=-1e9,B=-1e9;[...c.querySelectorAll('img,video,figcaption')].forEach(e=>{const q=e.getBoundingClientRect();if(!q.width)return;L=Math.min(L,q.left);T=Math.min(T,q.top);Rr=Math.max(Rr,q.right);B=Math.max(B,q.bottom)});return L<1e9?{left:L,top:T,right:Rr,bottom:B}:c.getBoundingClientRect()})();const o=[r.left-b.left-8,r.top-b.top-8,r.right-b.left+8,r.bottom-b.top+8];o.ri=c.getAttribute('href')==='#recurring-issue';return o})};
+ const AVOID=true; // specks keep clear of the works; 觀後感 opens to them only while the pointer is over it
+ let riOn=false;const ov=(r,x,y,w,h)=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1];
+ const hit=(x,y,w,h,skip)=>AVOID&&R.some(r=>!(r.ri&&(riOn||skip))&&ov(r,x,y,w,h));
  const build=()=>{const cards=[...idx.querySelectorAll('a.card')];if(!cards.length)return false;
   layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);rects();
   const W=idx.clientWidth,H=idx.clientHeight+70,small=innerWidth<=700; // the layer reaches 70px below the works, down toward the footer
@@ -787,11 +788,14 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
     const h=w*9/16;
     const a=document.createElement('a');a.className='px';a.href=href;a.title=t;a.setAttribute('aria-label',t);a.style.width=w+'px';a.style.height=h+'px';layer.appendChild(a);
     // start in the roomiest gaps (the wide open area beside the works), and drift around there
-    let x=0,y=0,best=-1;const tries=zone?30:AVOID?(Math.random()<.6?40:1):12;for(let n=0,ok=0;n<400&&ok<tries;n++){const cx=Math.random()*(W-w),cy=zone?zone+Math.random()*Math.max(1,H-h-zone):Math.random()*(H-h);if(hit(cx,cy,w,h))continue;ok++;
-     const m=Math.min(...R.map(r=>Math.hypot(Math.max(r[0]-(cx+w),cx-r[2],0),Math.max(r[1]-(cy+h),cy-r[3],0))),cx+80,W-cx-w+80);
+    let x=0,y=0,best=-1;const tries=zone?30:AVOID?(Math.random()<.6?40:1):12;for(let n=0,ok=0;n<400&&ok<tries;n++){const cx=Math.random()*(W-w),cy=zone?zone+Math.random()*Math.max(1,H-h-zone):Math.random()*(H-h);if(hit(cx,cy,w,h,true))continue;ok++;
+     const m=Math.min(...R.filter(r=>!r.ri).map(r=>Math.hypot(Math.max(r[0]-(cx+w),cx-r[2],0),Math.max(r[1]-(cy+h),cy-r[3],0))),cx+80,W-cx-w+80);
      const sd=P.length?Math.min(...P.map(o=>Math.hypot(o.hx-cx,o.hy-cy))):1e4;const sc=zone?sd:AVOID?Math.min(m,sd*.9):sd; // room, but not on top of another speck
      if(sc>best){best=sc;x=cx;y=cy}}
-    const q={el:a,im,href,w,h,x,y,hx:x,hy:y,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(q);a.addEventListener('pointerenter',()=>q.hold=1);a.addEventListener('pointerleave',()=>q.hold=0)}};
+    // a speck whose home is on 觀後感 waits in the nearest free spot, and comes in while the pointer is over 觀後感
+    let ax=null,ay=null;if(AVOID&&hit(x,y,w,h)){let bd=1e9;for(let n=0;n<500;n++){const cx=Math.max(0,Math.min(W-w,x+(Math.random()-.5)*700)),cy=Math.max(0,Math.min(H-h,y+(Math.random()-.5)*700));if(hit(cx,cy,w,h))continue;const d=Math.hypot(cx-x,cy-y);if(d<bd){bd=d;ax=cx;ay=cy}}}
+    const inH=ax!==null?[x,y]:null;if(inH){x=ax;y=ay}
+    const q={el:a,im,href,w,h,x,y,hx:x,hy:y,inH,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(q);a.addEventListener('pointerenter',()=>q.hold=1);a.addEventListener('pointerleave',()=>q.hold=0)}};
   cards.forEach(c=>mk(c,[0,1,2]));
   // a few more for the empty stretch at the bottom
   cards.forEach((c,i)=>mk(c,i%2?[2]:[1],low));
@@ -812,17 +816,19 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
  // stir with the cursor, as on the writing page: specks near the pointer are pushed along its motion
  let mx=-1e4,my=-1e4,mvx=0,mvy=0,mt=0;
  if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',e=>{const b=idx.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,n=performance.now(),d=Math.max(8,n-mt);
-  if(mt){mvx=(x-mx)/d*1000;mvy=(y-my)/d*1000}mx=x;my=y;mt=n});
+  if(mt){mvx=(x-mx)/d*1000;mvy=(y-my)/d*1000}mx=x;my=y;mt=n;const q=R.find(r=>r.ri);riOn=!!q&&x>q[0]+8&&x<q[2]-8&&y>q[1]+8&&y<q[3]-8});
  const step=t=>{requestAnimationFrame(step);if(!idx.offsetParent||innerWidth<=700){last=t;return}
   if(!layer){if(!build())return}if(t-rt>1000){rects();rt=t}
   const dt=Math.min(.05,(t-(last||t))/1000);last=t;const W=idx.clientWidth,H=idx.clientHeight+70;
   P.forEach(p=>{if(!p.set)crop(p);if(p.hold){p.kx=p.ky=0;return}p.ph+=dt*p.sp;
    p.kx=(p.kx||0);p.ky=(p.ky||0);{const ex=p.x+p.w/2-mx,ey=p.y+p.h/2-my,dd=Math.hypot(ex,ey);if(dd<90&&performance.now()-mt<120){const f=(1-dd/90);p.kx+=(mvx*.5+ex/(dd||1)*60)*f*dt*6;p.ky+=(mvy*.5+ey/(dd||1)*60)*f*dt*6}}
    const sp=Math.hypot(p.kx,p.ky);if(sp>600){p.kx*=600/sp;p.ky*=600/sp}p.kx*=Math.pow(.25,dt);p.ky*=Math.pow(.25,dt);
-   const ax=(p.hx-p.x)*.04,ay=(p.hy-p.y)*.04; // a loose tether to its home gap
+   const inRi=!riOn&&R.some(r=>r.ri&&ov(r,p.x,p.y,p.w,p.h)); // left on 觀後感 after the pointer went away: head back out
+   const go=riOn&&p.inH,tx=go?p.inH[0]:p.hx,ty=go?p.inH[1]:p.hy,far=Math.hypot(tx-p.x,ty-p.y)>30;
+   const tg=inRi?3:far&&p.inH?1.2:.04,ax=(tx-p.x)*tg,ay=(ty-p.y)*tg; // a loose tether to its home gap (or its spot on 觀後感)
    const dx=(p.vx+p.kx+ax+Math.cos(p.ph)*6)*dt,dy=(p.vy+p.ky+ay+Math.sin(p.ph*1.3)*5)*dt;
-   if(hit(p.x+dx,p.y,p.w,p.h)||p.x+dx<0||p.x+dx>W-p.w){p.vx=-p.vx;p.kx=-p.kx*.5}else p.x+=dx;
-   if(hit(p.x,p.y+dy,p.w,p.h)||p.y+dy<0||p.y+dy>H-p.h){p.vy=-p.vy;p.ky=-p.ky*.5}else p.y+=dy;
+   if(hit(p.x+dx,p.y,p.w,p.h,inRi)||p.x+dx<0||p.x+dx>W-p.w){p.vx=-p.vx;p.kx=-p.kx*.5}else p.x+=dx;
+   if(hit(p.x,p.y+dy,p.w,p.h,inRi)||p.y+dy<0||p.y+dy>H-p.h){p.vy=-p.vy;p.ky=-p.ky*.5}else p.y+=dy;
    p.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`})};
  requestAnimationFrame(step)})();
 </script>
