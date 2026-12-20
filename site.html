@@ -333,23 +333,24 @@ main>.view{flex:none}
 </style>
 <div id="tofade" aria-hidden="true"></div>
 <button id="totop" aria-label="回到頂端">↑ top</button>
-<!-- project page, desktop: clear away the drifting specks -->
+<!-- project page, desktop: "fishes" lets the drifting specks in, "clear" sends them away (they start hidden) -->
 <style>
 #pxclr{position:fixed;right:var(--tr,22px);top:22px;z-index:6;display:none;background:none;border:0;padding:10px 0;font:11px/1 Arial,sans-serif;color:var(--mute);cursor:pointer;transition:color .2s}
 #pxclr:hover,#pxclr:focus-visible{color:var(--ink);outline:none}
 #pxclr.inv{color:#fff}#pxclr.inv:hover{color:#fff;text-decoration:underline}
 .pxl{transition:opacity .5s}
+#idx:not(.fish) .pxl{opacity:0}#idx:not(.fish) .pxl .px{pointer-events:none}
 </style>
-<button id="pxclr" aria-label="清除方塊">clear</button>
+<button id="pxclr" aria-label="顯示方塊">fishes</button>
 <script>
-(()=>{const b=document.getElementById('pxclr'),lg=document.getElementById('logo');let gone=false;
- const show=()=>{const v=document.getElementById('v-project'),on=!gone&&v&&!v.hidden&&innerWidth>700&&document.querySelector('.pxl');b.style.display=on?'block':'none';if(!on)return;
+(()=>{const b=document.getElementById('pxclr'),lg=document.getElementById('logo'),idx=document.getElementById('idx');
+ const show=()=>{const v=document.getElementById('v-project'),on=idx&&v&&!v.hidden&&innerWidth>700;b.style.display=on?'block':'none';if(!on)return;
   // level with the logo's line
   const l=lg.getBoundingClientRect(),h=b.offsetHeight;b.style.top=Math.round(l.top+(l.height-h)/2)+'px';
   // white over a picture, as the top link does
   const r=b.getBoundingClientRect();b.style.visibility='hidden';const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);b.style.visibility='';
   b.classList.toggle('inv',!!e&&/^(IMG|VIDEO|CANVAS)$/.test(e.tagName))};
- b.addEventListener('click',()=>{gone=true;document.querySelectorAll('.pxl').forEach(l=>{l.style.opacity=0;l.style.pointerEvents='none';setTimeout(()=>l.remove(),520)});show()});
+ b.addEventListener('click',()=>{const on=idx.classList.toggle('fish');b.textContent=on?'clear':'fishes';b.setAttribute('aria-label',on?'清除方塊':'顯示方塊')});
  addEventListener('scroll',show,{passive:true});addEventListener('resize',show);addEventListener('hashchange',()=>setTimeout(show,60));setInterval(show,800);show()})();
 </script>
 
