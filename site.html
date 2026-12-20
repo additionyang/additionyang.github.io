@@ -108,7 +108,6 @@ main>.view{flex:none}
 </style>
 <style>
 /* project page: drifting 16:9 specks cut from each work's cover; a click opens that work */
-.idx a.card[href="#recurring-issue"]{position:relative;z-index:4}.idx a.card[href="#recurring-issue"].ri-on{z-index:2}
 .pxl{position:absolute;inset:0 0 -70px 0;pointer-events:none;z-index:3;overflow:hidden}
 .pxl .px{position:absolute;left:0;top:0;opacity:0;pointer-events:auto;cursor:pointer;background-repeat:no-repeat;will-change:transform;transition:box-shadow .2s}
 .pxl .px:hover{box-shadow:0 0 0 1px rgba(0,0,0,.25)}.pxl .px::after{content:'';position:absolute;inset:-10px}
@@ -773,7 +772,7 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
  const F={'#final':[[.43,.4,.57,.66]],'#ingredient-reader':[[.5,.34,.61,.52]],'#recurring-issue':[[.25,.08,.75,.32],[.25,.42,.8,.72]],
   '#grapefruit':[[.73,.49,.91,.6]],'#inside-outside':[[.02,.03,.45,.33],[.62,.22,.93,.58]],'#obsubject-plant':[[.3,.1,.7,.42]],'#spy-garbage':[[.69,.2,.9,.58],[.0,.45,.55,.95]]};
  const rects=()=>{const b=idx.getBoundingClientRect();R=[...idx.querySelectorAll('a.card:not([href="#recurring-issue"])')].map(c=>{const r=(()=>{let L=1e9,T=1e9,Rr=-1e9,B=-1e9;[...c.querySelectorAll('img,video,figcaption')].forEach(e=>{const q=e.getBoundingClientRect();if(!q.width)return;L=Math.min(L,q.left);T=Math.min(T,q.top);Rr=Math.max(Rr,q.right);B=Math.max(B,q.bottom)});return L<1e9?{left:L,top:T,right:Rr,bottom:B}:c.getBoundingClientRect()})();return[r.left-b.left-8,r.top-b.top-8,r.right-b.left+8,r.bottom-b.top+8]})};
- const AVOID=true; // specks keep clear of the works, except 觀後感, which they drift beneath (or over, while it is hovered)
+ const AVOID=false; // specks may drift across any of the works
  const hit=(x,y,w,h)=>AVOID&&R.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
  const build=()=>{const cards=[...idx.querySelectorAll('a.card')];if(!cards.length)return false;
   layer=document.createElement('div');layer.className='pxl';idx.appendChild(layer);rects();
@@ -793,29 +792,34 @@ addEventListener('resize',al);addEventListener('hashchange',()=>setTimeout(al,30
      const sd=P.length?Math.min(...P.map(o=>Math.hypot(o.hx-cx,o.hy-cy))):1e4;const sc=zone?sd:AVOID?Math.min(m,sd*.9):sd; // room, but not on top of another speck
      if(sc>best){best=sc;x=cx;y=cy}}
     const q={el:a,im,href,w,h,x,y,hx:x,hy:y,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*10,ph:Math.random()*6.3,sp:.3+Math.random()*.5,set:false};P.push(q);a.addEventListener('pointerenter',()=>q.hold=1);a.addEventListener('pointerleave',()=>q.hold=0)}};
-  cards.forEach(c=>mk(c,[0,2]));
+  cards.forEach(c=>mk(c,c.getAttribute('href')==='#ingredient-reader'?[2]:[0,2])); // the red one (成分表讀者) turns up less
   // a few more for the empty stretch at the bottom
-  cards.forEach((c,i)=>mk(c,i%3?[2]:[1],low));
+  cards.filter(c=>c.getAttribute('href')!=='#ingredient-reader').forEach((c,i)=>mk(c,i%3?[2]:[1],low));
   return true};
 
- // each speck is a flat colour or a two-colour gradient averaged from a small spot inside the cover's subject
- const cvs={};const sample=im=>{const k=im.getAttribute('src');if(!k)return null;if(cvs[k])return cvs[k].c?cvs[k]:null;
-  const o=new Image();cvs[k]={};o.onload=()=>{const c=document.createElement('canvas');c.width=160;c.height=Math.max(1,Math.round(160*o.naturalHeight/o.naturalWidth));
-   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(o,0,0,c.width,c.height);cvs[k]={c,g}};o.src=k;return null};
- const avg=(g,x,y,w,h)=>{const d=g.getImageData(x,y,Math.max(1,w),Math.max(1,h)).data;let r=0,gg=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}return[r/n|0,gg/n|0,b/n|0]};
- const crop=p=>{const S=sample(p.im);if(!S)return;const {c,g}=S;
-  const boxes=F[p.href]||[[0,0,1,1]],b=boxes[Math.floor(Math.random()*boxes.length)];
-  const sw=Math.max(2,Math.round(c.width*(b[2]-b[0])*(.15+Math.random()*.25))),sh=Math.max(2,Math.round(sw*9/16));
-  const x=Math.round(c.width*b[0]+Math.random()*Math.max(0,c.width*(b[2]-b[0])-sw)),y=Math.round(c.height*b[1]+Math.random()*Math.max(0,c.height*(b[3]-b[1])-sh));
-  try{const A=avg(g,x,y,Math.ceil(sw/2),sh),B=avg(g,x+Math.floor(sw/2),y,Math.ceil(sw/2),sh),ang=Math.round(Math.random()*360);
-   p.el.style.background=`linear-gradient(${ang}deg,rgb(${A}),rgb(${B}))`;p.el.style.opacity=1}catch(e){}p.set=true};
+ // each speck is cut from its work's cover, inside the cover's subject; a spot that still shows a shape is zoomed into until it reads as a soft gradient
+ const imgs={};const load=im=>{const k=im.getAttribute('src');if(!k)return null;if(imgs[k])return imgs[k].ok?imgs[k].o:null;
+  const o=new Image();imgs[k]={};o.onload=()=>{imgs[k]={ok:1,o}};o.src=k;return null};
+ // edge: how sharp the cut is (a visible shape); spread: how much its colour changes across (a gradient rather than a flat patch)
+ const detail=(g,w,h)=>{const d=g.getImageData(0,0,w,h).data;let s=0,n=0,m=0,q=0;const L=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,l=L(i);m+=l;q+=l*l;if(x+1<w){s+=Math.abs(l-L(i+4));n++}if(y+1<h){s+=Math.abs(l-L(i+w*4));n++}}
+  const N=w*h,c=(i,k)=>d[i+k];let cs=0;for(let k=0;k<3;k++){let a=0,b=0;for(let i=0;i<d.length;i+=4){a+=d[i+k];b+=d[i+k]*d[i+k]}cs+=Math.sqrt(Math.max(0,b/N-(a/N)**2))}
+  return{e:n?s/n:0,v:cs}};
+ const crop=p=>{const o=load(p.im);if(!o)return;const OW=o.naturalWidth,OH=o.naturalHeight;
+  const cw=Math.max(4,Math.round(p.w*2)),ch=Math.max(3,Math.round(p.h*2)),c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d',{willReadFrequently:true});
+  const boxes=F[p.href]||[[0,0,1,1]];let best=null;
+  // start wide; if every try still shows a shape, move in closer. Among the smooth ones, keep the one whose colour shifts most
+  for(let z=0,f=.25+Math.random()*.25;z<9&&!(best&&best.ok);z++,f*=.6){
+   for(let t=0;t<12;t++){const b=boxes[Math.floor(Math.random()*boxes.length)],bw=(b[2]-b[0])*OW,bh=(b[3]-b[1])*OH;
+    const sw=Math.max(2,Math.min(bw,bh*16/9)*f),sh=sw*9/16,sx=b[0]*OW+Math.random()*Math.max(0,bw-sw),sy=b[1]*OH+Math.random()*Math.max(0,bh-sh);
+    try{g.drawImage(o,sx,sy,sw,sh,0,0,cw,ch);const r=detail(g,cw,ch),ok=r.e<2.2,sc=ok?1e3+r.v:-r.e;if(!best||sc>best.sc)best={sc,ok,sx,sy,sw,sh}}catch(e){p.set=true;return}}}
+  g.drawImage(o,best.sx,best.sy,best.sw,best.sh,0,0,cw,ch);
+  p.el.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.9)})`;p.el.style.backgroundSize='100% 100%';p.el.style.opacity=1;p.set=true};
  addEventListener('resize',()=>{if(layer)rects()});
  // stir with the cursor, as on the writing page: specks near the pointer are pushed along its motion
  let mx=-1e4,my=-1e4,mvx=0,mvy=0,mt=0;
  if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',e=>{const b=idx.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,n=performance.now(),d=Math.max(8,n-mt);
-  if(mt){mvx=(x-mx)/d*1000;mvy=(y-my)/d*1000}mx=x;my=y;mt=n;
-  // while the pointer is over 觀後感 the specks drift on top of it; otherwise the sky covers them
-  const c=idx.querySelector('a.card[href="#recurring-issue"]');if(c){const q=c.getBoundingClientRect();c.classList.toggle('ri-on',e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)}});
+  if(mt){mvx=(x-mx)/d*1000;mvy=(y-my)/d*1000}mx=x;my=y;mt=n;});
  const step=t=>{requestAnimationFrame(step);if(!idx.offsetParent||innerWidth<=700){last=t;return}
   if(!layer){if(!build())return}if(t-rt>1000){rects();rt=t}
   const dt=Math.min(.05,(t-(last||t))/1000);last=t;const W=idx.clientWidth,H=idx.clientHeight+70;
