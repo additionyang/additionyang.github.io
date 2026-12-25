@@ -332,6 +332,13 @@ main>.view{flex:none}
 @media(max-width:700px){#tofade{display:none;left:0;right:0;bottom:0;width:auto;height:84px;background:linear-gradient(to top,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 14%,rgba(255,255,255,.78) 28%,rgba(255,255,255,.6) 42%,rgba(255,255,255,.4) 56%,rgba(255,255,255,.22) 70%,rgba(255,255,255,.09) 84%,rgba(255,255,255,0) 100%)}}
 </style>
 <div id="tofade" aria-hidden="true"></div>
+<style>
+/* phones: on these works the first picture comes before the text, so the page doesn't open on words */
+@media (max-width:700px){
+ #v-work .dside.sfd>.sfc,#v-work .dside.svd>.svf,#v-work .pb:first-of-type>.dside>.sideimg{order:-1}
+ #v-work .dside.smd>.smc{display:contents}#v-work .dside.smd>.smc>video{order:-1}#v-work .dside.smd>.smc>:not(video){order:1}
+}
+</style>
 <button id="totop" aria-label="回到頂端">↑ top</button>
 <!-- project page, desktop: "fishes" lets the drifting specks in, "clear" sends them away (they start hidden) -->
 <style>
