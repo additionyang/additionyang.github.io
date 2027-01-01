@@ -344,6 +344,16 @@ main>.view{flex:none}
  #v-work .dside.smd>.smc{display:contents}#v-work .dside.smd>.smc>video{order:-1}#v-work .dside.smd>.smc>:not(video){order:1;margin-top:0!important}
 }
 </style>
+<style>#pj .smd .crs .ecr{margin-top:4px!important}</style>
+<script>
+// 間諜垃圾, desktop: the credit (初始規則來自「超皮層」課程) sits at the foot of the text column, level with the bottom of the pictures
+(()=>{const pj=document.getElementById('pj');if(!pj)return;let busy=false;
+ const place=()=>{if(busy)return;busy=true;try{const col=pj.querySelector('.smd>div:first-child'),crs=pj.querySelector('.crs'),crb=pj.querySelector('.crb');if(!col||!crs||!crb)return;
+  const wide=innerWidth>700;
+  if(wide&&crs.parentElement!==col){crs.style.marginTop='auto';crs.style.paddingTop='24px';col.appendChild(crs)}
+  else if(!wide&&crs.parentElement===col){crs.style.marginTop='';crs.style.paddingTop='';crb.insertBefore(crs,crb.firstChild)}}finally{busy=false}};
+ new MutationObserver(place).observe(pj,{childList:true,subtree:true});addEventListener('resize',place);place()})();
+</script>
 <button id="totop" aria-label="回到頂端">↑ top</button>
 <!-- project page, desktop: "fishes" lets the drifting specks in, "clear" sends them away (they start hidden) -->
 <style>
