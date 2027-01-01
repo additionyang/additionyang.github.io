@@ -65,6 +65,7 @@ nav li{line-height:0;margin-bottom:5px}
 nav a{font-size:16px;text-decoration:none;display:inline-block;padding:0;outline:none}
 nav a span{position:relative;isolation:isolate;display:inline-block;height:20px;line-height:20px;vertical-align:top}
 nav a span::before{content:"";position:absolute;left:0;right:0;top:11px;height:0;border-top:1px solid var(--ink);z-index:-1;transition:border-color var(--ms) ease}
+@media(min-width:701px){nav a span::before{top:9px}} /* desktop menu is 16px: through the middle of the lower-case letters */
 nav a:hover span::before,nav a:focus-visible span::before,nav a[aria-current=page] span::before{border-top-color:var(--hi)}
 main{margin-left:var(--side);padding:22px 32px 16px 0;min-height:100vh;display:flex;flex-direction:column}
 main>.view{flex:none}
